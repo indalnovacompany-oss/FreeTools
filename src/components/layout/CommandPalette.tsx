@@ -1,0 +1,101 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { Search, ArrowRight, X } from "lucide-react";
+import { TOOLS, getCategoryById, getToolHref } from "@/config/tools";
+import { useApp } from "@/components/providers/AppProvider";
+import { ToolIcon } from "@/components/ui/ToolIcon";
+
+export function CommandPalette() {
+  const { commandOpen, setCommandOpen, t } = useApp();
+  const [query, setQuery] = useState("");
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (commandOpen) {
+      setQuery("");
+      setTimeout(() => inputRef.current?.focus(), 30);
+    }
+  }, [commandOpen]);
+
+  if (!commandOpen) return null;
+
+  const q = query.trim().toLowerCase();
+  const matches = TOOLS.filter((tool) => {
+    if (!q) return true;
+    const cat = getCategoryById(tool.category);
+    return (
+      tool.name.toLowerCase().includes(q) ||
+      tool.shortDesc.toLowerCase().includes(q) ||
+      cat.name.toLowerCase().includes(q) ||
+      tool.seoKeywords.some((k) => k.toLowerCase().includes(q))
+    );
+  });
+
+  const navigate = (href: string) => {
+    setCommandOpen(false);
+    router.push(href);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-start justify-center pt-[12vh] px-4 bg-slate-950/50 backdrop-blur-sm no-print"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) setCommandOpen(false);
+      }}
+    >
+      <div className="w-full max-w-xl rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-2xl overflow-hidden animate-fade-up">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--line)]">
+          <Search className="w-4 h-4 text-[var(--ink-3)] shrink-0" />
+          <input
+            ref={inputRef}
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.searchPlaceholder}
+            className="flex-1 bg-transparent text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)]"
+          />
+          <button
+            type="button"
+            onClick={() => setCommandOpen(false)}
+            className="p-1 rounded-md text-[var(--ink-3)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] cursor-pointer"
+            aria-label="Close search"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="max-h-96 overflow-y-auto p-2">
+          {matches.map((tool) => {
+            const cat = getCategoryById(tool.category);
+            return (
+              <button
+                key={tool.id}
+                type="button"
+                onClick={() => navigate(getToolHref(tool))}
+                className="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-[var(--surface-muted)] text-start transition cursor-pointer group"
+              >
+                <span
+                  className={`w-9 h-9 rounded-lg inline-flex items-center justify-center shrink-0 border ${cat.accentBgClass} ${cat.accentTextClass} ${cat.accentBorderClass}`}
+                >
+                  <ToolIcon name={tool.icon} className="w-4 h-4" />
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="text-sm font-semibold text-[var(--ink)] truncate">{tool.name}</div>
+                  <div className="text-xs text-[var(--ink-3)] truncate">{tool.shortDesc}</div>
+                </div>
+                <span className="hidden sm:inline font-mono text-[11px] text-[var(--ink-3)]">{t.catNames[tool.category]}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[var(--ink-3)] opacity-0 group-hover:opacity-100 transition shrink-0" />
+              </button>
+            );
+          })}
+          {matches.length === 0 && (
+            <div className="py-10 text-center text-sm text-[var(--ink-3)]">{t.noResults}</div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
