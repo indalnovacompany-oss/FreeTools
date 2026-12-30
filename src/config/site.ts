@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "",
   tagline: "Free browser tools. No login.",
   description:
-    "45 free online tools that run directly in your browser: PDF utilities, EMI & SIP calculators, student calculators, text tools, QR & barcode generators, and developer helpers.",
+    "92 free online tools that run directly in your browser: PDF utilities, EMI & SIP calculators, student calculators, text tools, QR & barcode generators, dev helpers, and country-specific student tools across 9 countries.",
   year: 2026,
   defaultLocale: "en",
   supportedSeoLocales: ["en", "hi"] as const,

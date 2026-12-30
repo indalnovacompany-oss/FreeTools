@@ -12,6 +12,7 @@ import {
 import { SITE_CONFIG, absoluteUrl } from "@/config/site";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { CountryToolWidget } from "@/components/tools/widgets/CountryToolWidget";
+import { CountryToolSeoContent } from "@/components/seo/CountryToolSeoContent";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 interface Props {
@@ -105,6 +106,8 @@ export default async function CountryToolPage({ params }: Props) {
         <Info className="w-4 h-4 text-[#8C6A1D] dark:text-[#EBD17C] shrink-0 mt-0.5" />
         <p>{tool.disclaimer}</p>
       </aside>
+
+      <CountryToolSeoContent tool={tool} country={cMeta} />
 
       <section className="space-y-3">
         <h2 className="text-base font-semibold text-[var(--ink)]">More {cMeta.name} tools</h2>

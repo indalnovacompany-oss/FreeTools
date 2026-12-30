@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
             Free tools for everyday work
           </div>
           <div style={{ fontSize: 28, color: "#4F5C49", maxWidth: 820 }}>
-            45 free browser tools: PDF, EMI &amp; SIP, student calculators, text, QR, barcode &amp; dev utilities.
+            92 free browser tools: PDF, EMI &amp; SIP, student calculators, text, QR, dev &amp; 9-country tools.
           </div>
         </div>
 

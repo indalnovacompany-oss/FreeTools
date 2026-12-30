@@ -4,7 +4,7 @@ import type { ToolDefinition } from "./tools";
 type ToolNameMap = Partial<Record<string, string>>;
 
 /**
- * Clean client-side UI translations for all 45 tool names.
+ * Clean client-side UI translations for all 47 core tool names.
  * English locales use the canonical names from `src/config/tools.ts`.
  */
 export const TOOL_NAME_TRANSLATIONS: Partial<Record<LocaleCode, ToolNameMap>> = {

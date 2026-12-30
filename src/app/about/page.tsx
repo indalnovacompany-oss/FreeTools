@@ -3,10 +3,12 @@ import Link from "next/link";
 import { ShieldCheck, Zap, Heart, Globe } from "lucide-react";
 import { SITE_CONFIG, absoluteUrl } from "@/config/site";
 import { CATEGORIES, getCategoryHref, TOOLS } from "@/config/tools";
+import { COUNTRY_TOOLS } from "@/config/countryTools";
 import { JsonLd } from "@/components/seo/JsonLd";
 
+const TOTAL_TOOLS = TOOLS.length + COUNTRY_TOOLS.length;
 const TITLE = "About Us";
-const DESC = `Learn why ${SITE_CONFIG.name} was built, how our ${TOOLS.length} free browser tools protect your privacy, and our mission to keep everyday utilities simple.`;
+const DESC = `Learn why ${SITE_CONFIG.name} was built, how our ${TOTAL_TOOLS} free browser tools protect your privacy, and our mission to keep everyday utilities simple.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -86,7 +88,11 @@ export default function AboutPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-[var(--ink)]">Explore our {TOOLS.length} browser tools</h2>
+        <h2 className="text-lg font-semibold text-[var(--ink)]">Explore our {TOTAL_TOOLS} browser tools</h2>
+        <p className="text-sm text-[var(--ink-2)]">
+          Includes {TOOLS.length} core utilities across 5 categories plus {COUNTRY_TOOLS.length} country-specific tools across{" "}
+          <Link href="/country" className="text-[var(--primary)] underline">9 countries</Link>.
+        </p>
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((cat) => (
             <Link

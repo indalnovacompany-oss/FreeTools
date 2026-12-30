@@ -121,7 +121,7 @@ const t = (
 });
 
 /**
- * 45 REAL, 100% BROWSER-SIDE WORKING TOOLS
+ * 47 REAL, 100% BROWSER-SIDE WORKING CORE TOOLS (+ 45 country-specific tools in countryTools.ts = 92 total)
  * Zero image tools · Zero resume builder · Zero AI · Zero backend uploads
  */
 export const TOOLS: ToolDefinition[] = [
@@ -589,7 +589,7 @@ export function getRelatedTools(tool: ToolDefinition, limit = 4): ToolDefinition
 
 export const FAQS = [
   { q: "Are all tools free with no login?", a: "Yes. Every tool on iLove Free Tool is free with no account and no watermark." },
-  { q: "Do my PDFs or text get uploaded?", a: "No. All 45 tools run directly in your browser using JavaScript — nothing is uploaded to a server." },
+  { q: "Do my PDFs or text get uploaded?", a: "No. All 92 tools process your files and inputs directly inside your browser — nothing is uploaded to a server." },
   { q: "Can I use it on mobile?", a: "Yes. Every page is mobile-first and works cleanly on phones, tablets, and desktops." },
   { q: "Can I change currency and language?", a: "Yes. Click the flag button at the top to switch countries, currencies, and languages." },
 ];
