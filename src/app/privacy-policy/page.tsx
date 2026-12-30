@@ -110,11 +110,8 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[var(--ink)]">7. Changes to This Policy &amp; Contact</h2>
           <p>
-            We may update this Privacy Policy as we add new tools or features. Any updates will be reflected with a new &ldquo;Last updated&rdquo; date above. For privacy-related questions, email us at{" "}
-            <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="text-[var(--primary)] underline">
-              {SITE_CONFIG.supportEmail}
-            </a>{" "}
-            or visit our <Link href="/contact" className="text-[var(--primary)] underline">Contact page</Link>.
+            We may update this Privacy Policy as we add new tools or features. Any updates will be reflected with a new &ldquo;Last updated&rdquo; date above. For privacy-related questions, please reach out through our{" "}
+            <Link href="/contact" className="text-[var(--primary)] underline">Contact page</Link>.
           </p>
         </section>
       </div>

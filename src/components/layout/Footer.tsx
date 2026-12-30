@@ -49,11 +49,6 @@ export function Footer() {
             <li><Link href="/privacy-policy" className="hover:text-[var(--primary)] transition">{t.footerPrivacy}</Link></li>
             <li><Link href="/terms" className="hover:text-[var(--primary)] transition">{t.footerTerms}</Link></li>
             <li><Link href="/disclaimer" className="hover:text-[var(--primary)] transition">{t.footerDisclaimer}</Link></li>
-            <li>
-              <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="hover:text-[var(--primary)] transition">
-                {SITE_CONFIG.supportEmail}
-              </a>
-            </li>
           </ul>
         </div>
       </div>

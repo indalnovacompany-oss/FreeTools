@@ -87,10 +87,8 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="text-lg font-semibold text-[var(--ink)]">7. Contact</h2>
           <p>
-            Questions about these terms? Email{" "}
-            <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="text-[var(--primary)] underline">
-              {SITE_CONFIG.supportEmail}
-            </a>.
+            Questions about these terms? Please reach out via our{" "}
+            <Link href="/contact" className="text-[var(--primary)] underline">Contact page</Link>.
           </p>
         </section>
       </div>

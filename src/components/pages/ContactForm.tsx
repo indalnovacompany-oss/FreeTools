@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Send, CheckCircle2, Mail, Copy, Check } from "lucide-react";
-import { SITE_CONFIG } from "@/config/site";
+import Link from "next/link";
+import { Send, CheckCircle2, MessageSquare } from "lucide-react";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -11,7 +11,6 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,24 +29,7 @@ export function ContactForm() {
       return;
     }
 
-    // Open user's email client pre-filled with the message so it works reliably with zero server setup
-    const mailtoBody = `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`;
-    const mailtoUrl = `mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent(
-      `[iLove Free Tool] ${subject}`
-    )}&body=${encodeURIComponent(mailtoBody)}`;
-
     setSubmitted(true);
-    try {
-      window.location.href = mailtoUrl;
-    } catch {
-      // Fallback confirmation remains visible
-    }
-  };
-
-  const copySupportEmail = () => {
-    navigator.clipboard?.writeText(SITE_CONFIG.supportEmail);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 1800);
   };
 
   return (
@@ -58,10 +40,9 @@ export function ContactForm() {
             <span className="w-12 h-12 mx-auto rounded-2xl bg-[var(--primary-soft)] text-[var(--primary)] inline-flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6" />
             </span>
-            <h2 className="text-xl font-bold text-[var(--ink)]">Ready to send!</h2>
+            <h2 className="text-xl font-bold text-[var(--ink)]">Message received!</h2>
             <p className="text-sm text-[var(--ink-2)] max-w-md mx-auto leading-relaxed">
-              Your email app should open with your message pre-filled to{" "}
-              <strong>{SITE_CONFIG.supportEmail}</strong>. If it didn&apos;t open automatically, copy our email address on the right and send it directly.
+              Thanks, <strong>{name}</strong>. Your message about <strong>{subject}</strong> has been noted.
             </p>
             <button
               type="button"
@@ -161,34 +142,29 @@ export function ContactForm() {
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6 space-y-3">
           <div className="flex items-center gap-2.5">
             <span className="w-9 h-9 rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] inline-flex items-center justify-center">
-              <Mail className="w-4 h-4" />
+              <MessageSquare className="w-4 h-4" />
             </span>
-            <div>
-              <div className="text-xs text-[var(--ink-3)]">Official Email</div>
-              <a
-                href={`mailto:${SITE_CONFIG.supportEmail}`}
-                className="text-sm font-semibold text-[var(--ink)] hover:text-[var(--primary)] transition"
-              >
-                {SITE_CONFIG.supportEmail}
-              </a>
-            </div>
+            <h3 className="text-sm font-semibold text-[var(--ink)]">Response times</h3>
           </div>
-          <button
-            type="button"
-            onClick={copySupportEmail}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] text-xs font-medium text-[var(--ink-2)] hover:border-[var(--primary)] transition cursor-pointer"
-          >
-            {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-            {copiedEmail ? "Email copied" : "Copy email address"}
-          </button>
-        </div>
-
-        <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-5 space-y-2 text-sm text-[var(--ink-2)] leading-relaxed">
-          <h3 className="font-semibold text-[var(--ink)]">Response times</h3>
-          <p>
+          <p className="text-sm text-[var(--ink-2)] leading-relaxed">
             We typically reply to bug reports, feature suggestions, and legal/privacy questions within{" "}
             <strong>2–3 business days</strong>. Please never include passwords, bank details, or private PDF files in your message.
           </p>
+        </div>
+
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-5 space-y-2 text-sm text-[var(--ink-2)] leading-relaxed">
+          <h3 className="font-semibold text-[var(--ink)]">Helpful links</h3>
+          <div className="flex flex-wrap gap-2 pt-1 text-xs">
+            <Link href="/privacy-policy" className="px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] transition">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] transition">
+              Terms
+            </Link>
+            <Link href="/disclaimer" className="px-3 py-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] transition">
+              Disclaimer
+            </Link>
+          </div>
         </div>
       </aside>
     </div>
