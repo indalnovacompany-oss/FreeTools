@@ -113,10 +113,10 @@ export function AmazonShippingWidget() {
         </p>
       </div>
 
-      <div className="lg:col-span-5 rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-5 sm:p-6 space-y-4">
-        <div>
+      <div className="lg:col-span-5 rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-5 sm:p-6 space-y-4 min-w-0 overflow-hidden">
+        <div className="min-w-0">
           <div className="text-xs text-[var(--ink-3)]">Estimated Net Profit</div>
-          <div className={`text-4xl font-extrabold font-mono mt-1 ${netProfit >= 0 ? "text-[var(--primary)]" : "text-rose-600 dark:text-rose-400"}`}>
+          <div className={`text-3xl sm:text-4xl font-extrabold font-mono tabular-nums mt-1 leading-tight break-words [overflow-wrap:anywhere] ${netProfit >= 0 ? "text-[var(--primary)]" : "text-rose-600 dark:text-rose-400"}`}>
             {fmt(netProfit)}
           </div>
           <div className="text-xs font-mono text-[var(--ink-2)] mt-1">Profit Margin: {margin.toFixed(1)}%</div>
@@ -132,9 +132,9 @@ export function AmazonShippingWidget() {
             ["Bank Settlement", fmt(settlement)],
             ["Product + Packaging", fmt(productCost + packaging)],
           ].map(([k, v]) => (
-            <div key={k} className="flex justify-between py-2 gap-2">
-              <span className="text-[var(--ink-3)]">{k}</span>
-              <span className="font-mono font-semibold text-[var(--ink)]">{v}</span>
+            <div key={k} className="flex items-start justify-between py-2 gap-3 min-w-0">
+              <span className="text-[var(--ink-3)] shrink-0">{k}</span>
+              <span className="font-mono tabular-nums font-semibold text-[var(--ink)] text-right break-all min-w-0">{v}</span>
             </div>
           ))}
         </div>

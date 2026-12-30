@@ -65,12 +65,20 @@ export function CurrencyConverterWidget() {
     loadLiveRates();
   }, []);
 
-  const num = parseFloat(amount) || 0;
+  const rawNum = parseFloat(amount) || 0;
+  const num = Math.max(0, Math.min(rawNum, 1_000_000_000_000));
   const fromRate = rates[from] || 1;
   const toRate = rates[to] || 1;
   const converted = (num / fromRate) * toRate;
   const unitRate = toRate / fromRate;
   const currencies = Object.keys(FALLBACK_RATES_USD);
+  const convertedText = `${converted.toLocaleString(undefined, { maximumFractionDigits: to === "JPY" || to === "KRW" ? 0 : 2 })} ${to}`;
+  const sizeClass =
+    convertedText.length > 18
+      ? "text-xl sm:text-2xl"
+      : convertedText.length > 13
+        ? "text-2xl sm:text-3xl"
+        : "text-3xl sm:text-4xl";
 
   return (
     <div className="space-y-5">
@@ -80,9 +88,18 @@ export function CurrencyConverterWidget() {
           <input
             type="number"
             min="0"
+            max={1_000_000_000_000}
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] font-mono text-base text-[var(--ink)] outline-none focus:border-[var(--primary)]"
+            onChange={(e) => {
+              const v = e.target.value;
+              if (v === "") {
+                setAmount("");
+                return;
+              }
+              const n = Number(v);
+              if (Number.isFinite(n)) setAmount(String(Math.max(0, Math.min(n, 1_000_000_000_000))));
+            }}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] font-mono tabular-nums text-base text-[var(--ink)] outline-none focus:border-[var(--primary)]"
           />
         </div>
 
@@ -131,12 +148,12 @@ export function CurrencyConverterWidget() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-6 space-y-2">
-        <div className="text-xs text-[var(--ink-3)]">
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-6 space-y-2 min-w-0 overflow-hidden">
+        <div className="text-xs text-[var(--ink-3)] break-words">
           {num.toLocaleString()} {from} =
         </div>
-        <div className="text-4xl font-extrabold font-mono text-[var(--primary)]">
-          {converted.toLocaleString(undefined, { maximumFractionDigits: to === "JPY" || to === "KRW" ? 0 : 2 })} {to}
+        <div className={`${sizeClass} font-extrabold font-mono tabular-nums text-[var(--primary)] leading-tight break-words [overflow-wrap:anywhere]`}>
+          {convertedText}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-[var(--ink-3)] font-mono">
           <span>

@@ -267,9 +267,9 @@ export function CalcSuite({ toolId }: { toolId: string }) {
             [`${a} is what % of ${b}`, `${whatPct.toFixed(2)}%`],
             [`% change (${a} → ${b})`, `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`],
           ].map(([lbl, val]) => (
-            <div key={lbl} className="rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-4">
-              <div className="text-xs text-[var(--ink-3)]">{lbl}</div>
-              <div className="font-mono text-2xl font-bold text-[var(--primary)] mt-1">{val}</div>
+            <div key={lbl} className="rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-4 min-w-0 overflow-hidden">
+              <div className="text-xs text-[var(--ink-3)] truncate">{lbl}</div>
+              <div className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-[var(--primary)] mt-1 break-all">{val}</div>
             </div>
           ))}
         </div>
@@ -305,9 +305,9 @@ export function CalcSuite({ toolId }: { toolId: string }) {
             ["Min", nums.length ? sorted[0] : "—"],
             ["Max", nums.length ? sorted[sorted.length - 1] : "—"],
           ].map(([lbl, val]) => (
-            <div key={String(lbl)} className="rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-3.5">
+            <div key={String(lbl)} className="rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-3.5 min-w-0 overflow-hidden">
               <div className="text-xs text-[var(--ink-3)]">{lbl}</div>
-              <div className="font-mono text-lg font-bold text-[var(--ink)] mt-0.5">{String(val)}</div>
+              <div className="font-mono tabular-nums text-base sm:text-lg font-bold text-[var(--ink)] mt-0.5 break-all">{String(val)}</div>
             </div>
           ))}
         </div>
@@ -365,9 +365,9 @@ export function CalcSuite({ toolId }: { toolId: string }) {
           </select>
         </div>
       </div>
-      <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-6">
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-6 min-w-0 overflow-hidden">
         <div className="text-xs text-[var(--ink-3)]">Result</div>
-        <div className="text-3xl sm:text-4xl font-extrabold font-mono text-[var(--primary)] mt-1">
+        <div className="text-2xl sm:text-4xl font-extrabold font-mono tabular-nums text-[var(--primary)] mt-1 break-words [overflow-wrap:anywhere]">
           {Number(result.toFixed(6))} {uTo}
         </div>
       </div>
