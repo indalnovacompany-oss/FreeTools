@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
     "92 free online tools that run directly in your browser: PDF utilities, EMI & SIP calculators, student calculators, text tools, QR & barcode generators, dev helpers, and country-specific student tools across 9 countries.",
   year: 2026,
   defaultLocale: "en",
-  supportedSeoLocales: ["en", "hi"] as const,
+  supportedSeoLocales: ["en", "hi", "es", "fr", "de", "ar", "pt", "ja"] as const,
 } as const;
 
 export function absoluteUrl(path = "/"): string {

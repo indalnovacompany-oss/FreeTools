@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: tool.seoTitle,
     description: tool.metaDescription,
+    keywords: tool.seoKeywords,
     alternates: { canonical },
     robots: isLive ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
@@ -88,6 +89,7 @@ export default async function DynamicToolPage({ params }: PageProps) {
           applicationCategory: tool.applicationCategory,
           operatingSystem: "Any",
           browserRequirements: "Requires JavaScript",
+          inLanguage: ["en", "hi", "es", "fr", "de", "ar", "pt", "ja"],
           isAccessibleForFree: true,
           offers: {
             "@type": "Offer",

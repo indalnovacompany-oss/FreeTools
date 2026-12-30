@@ -13,6 +13,7 @@ import { SITE_CONFIG, DEFAULT_OG_IMAGE, absoluteUrl } from "@/config/site";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { CountryToolWidget } from "@/components/tools/widgets/CountryToolWidget";
 import { CountryToolSeoContent } from "@/components/seo/CountryToolSeoContent";
+import { COUNTRY_IN_LANGUAGE } from "@/config/seoLocales";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 interface Props {
@@ -67,6 +68,7 @@ export default async function CountryToolPage({ params }: Props) {
     description: tool.description,
     applicationCategory: "EducationalApplication",
     operatingSystem: "Any",
+    inLanguage: COUNTRY_IN_LANGUAGE[cMeta.slug],
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };

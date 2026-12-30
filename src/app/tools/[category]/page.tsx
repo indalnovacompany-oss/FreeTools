@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ChevronRight, ChevronDown, ShieldCheck } from "lucide-react";
 import {
   CATEGORIES,
   TOOLS,
@@ -49,6 +49,60 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   };
 }
 
+const CATEGORY_SEO_GUIDES: Record<
+  CategoryId,
+  {
+    overview: string;
+    faqs: { q: string; a: string }[];
+  }
+> = {
+  pdf: {
+    overview:
+      "Every PDF utility in this collection runs directly in your web browser with pdf-lib and native browser printing. Merge reports, split chapters, rotate sideways scans, remove extra pages, stamp page numbers or diagonal watermarks, and edit PDF metadata without uploading private files to any server.",
+    faqs: [
+      { q: "Are PDF files uploaded anywhere?", a: "No. All 8 PDF tools run strictly inside your browser tab so sensitive documents never leave your device." },
+      { q: "Do these tools add watermarks or require login?", a: "No. Downloads are completely watermark-free and require zero registration." },
+      { q: "What size PDF can I edit?", a: "There is no server upload limit; maximum file size depends only on your device's available memory." },
+    ],
+  },
+  money: {
+    overview:
+      "Plan loans, investments, taxes, discounts, seller fees, and currency conversions in seconds. All financial calculators automatically format amounts using your selected currency from the top flag menu (INR, USD, GBP, EUR, AED, BRL, JPY) with interactive sliders and transparent principal-versus-interest splits.",
+    faqs: [
+      { q: "Are calculator results official bank quotes?", a: "No. They are planning estimates using standard formulas; always verify final rates, fees, and taxes with your bank or official portal." },
+      { q: "Does the currency converter use live rates?", a: "Yes — it fetches free ECB reference rates when online and gracefully falls back to offline reference rates if unreachable." },
+      { q: "Can I use the Amazon Seller Fee Calculator for India?", a: "Yes. It estimates Easy Ship, FBA, and Self-Ship weight slabs, referral fees, closing fees, GST on fees, and net profit." },
+    ],
+  },
+  calc: {
+    overview:
+      "Fast, uncluttered calculators built for school, university, and everyday life. Convert CGPA and SGPA, check exam marks percentage, track 75% college attendance, measure exact age and date differences, estimate BMI, solve percentages and averages, and convert length, weight, temperature, area, and data sizes.",
+    faqs: [
+      { q: "Which CGPA formulas are supported?", a: "You can switch between CBSE (×9.5), VTU, Anna University, 4.0, and 5.0 scales directly inside the CGPA to % tool." },
+      { q: "Can I use the attendance calculator for a target other than 75%?", a: "Yes. Change the target percentage input to 65%, 75%, 80%, or any threshold your institution requires." },
+      { q: "Do these calculators work on mobile phones?", a: "Yes. Every tool uses responsive, touch-friendly inputs designed for quick phone checks." },
+    ],
+  },
+  text: {
+    overview:
+      "Clean, analyze, transform, and style plain text instantly without opening heavy desktop editors. Count words and reading time, switch casing, strip duplicate lines, sort lists alphabetically or numerically, run bulk find-and-replace, generate Lorem Ipsum drafts, and copy Unicode bio fonts in one click.",
+    faqs: [
+      { q: "Is pasted text sent to any server or AI API?", a: "Never. Every text operation runs locally inside your browser using plain JavaScript." },
+      { q: "How should I clean a messy list quickly?", a: "Run Remove Duplicates first, standardize casing with Case Converter, and finish with Sort Lines." },
+      { q: "Do Unicode fancy fonts work on Instagram and WhatsApp?", a: "Yes, standard Unicode characters copy and paste directly into most bios and messaging apps." },
+    ],
+  },
+  util: {
+    overview:
+      "Practical everyday and developer utilities running 100% client-side: static PNG QR codes with custom logos, Code-128/CODE39/EAN-13 barcodes, cryptographically random passwords and UUID v4 strings, JSON formatter and validator, UTF-8 Base64 and URL encoders, stopwatch with laps, Pomodoro countdown timer, and random number picker.",
+    faqs: [
+      { q: "Do generated QR codes expire?", a: "No. Every QR code encodes your target URL, UPI ID, or Wi-Fi config directly with zero tracking redirects or expiry." },
+      { q: "Are generated passwords safe?", a: "Yes. They use your browser's native Web Crypto API (crypto.getRandomValues) and never leave your device." },
+      { q: "Can developers validate large JSON payloads safely?", a: "Yes. JSON formatting, minifying, and syntax checks execute locally with zero remote API calls." },
+    ],
+  },
+};
+
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { category } = await params;
   const meta = CATEGORIES.find((c) => c.id === category);
@@ -56,19 +110,39 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   const cat = getCategoryById(meta.id as CategoryId);
   const catTools = TOOLS.filter((t) => t.category === cat.id);
+  const catGuide = CATEGORY_SEO_GUIDES[cat.id];
+  const canonical = absoluteUrl(getCategoryHref(cat.id));
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: cat.name, item: absoluteUrl(getCategoryHref(cat.id)) },
+      { "@type": "ListItem", position: 2, name: cat.name, item: canonical },
     ],
+  };
+
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: cat.seoTitle,
+    description: cat.metaDescription,
+    url: canonical,
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: catTools.length,
+      itemListElement: catTools.map((tool, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: tool.name,
+        url: absoluteUrl(getToolHref(tool)),
+      })),
+    },
   };
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-8 space-y-8">
-      <JsonLd data={breadcrumbJsonLd} />
+      <JsonLd data={[breadcrumbJsonLd, collectionJsonLd]} />
 
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--ink-3)]">
         <Link href="/" className="inline-flex items-center gap-1 hover:text-[var(--primary)] transition">
@@ -108,6 +182,39 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </Link>
         ))}
       </div>
+
+      {/* Server-rendered Category Guide & FAQs */}
+      <section className="pt-4 space-y-6">
+        <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6 space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-medium text-[var(--primary)]">
+            <ShieldCheck className="w-4 h-4" />
+            <span>{catTools.length} free browser tools · No login</span>
+          </div>
+          <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">
+            About {cat.name}
+          </h2>
+          <p className="text-sm text-[var(--ink-2)] leading-relaxed max-w-3xl">
+            {catGuide.overview}
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <h2 className="text-base font-semibold text-[var(--ink)]">
+            Frequently asked questions
+          </h2>
+          <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] divide-y divide-[var(--line)] overflow-hidden">
+            {catGuide.faqs.map((faq) => (
+              <details key={faq.q} className="group">
+                <summary className="list-none flex items-center justify-between gap-4 px-5 py-3.5 cursor-pointer hover:bg-[var(--bg-subtle)] transition">
+                  <span className="text-sm font-medium text-[var(--ink)]">{faq.q}</span>
+                  <ChevronDown className="w-4 h-4 text-[var(--ink-3)] shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="px-5 pb-4 text-sm text-[var(--ink-2)] leading-relaxed">{faq.a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

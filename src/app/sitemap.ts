@@ -8,10 +8,13 @@ import {
 } from "@/config/tools";
 import { COUNTRIES, COUNTRY_TOOLS, getCountryToolHref } from "@/config/countryTools";
 import { BLOG_POSTS } from "@/config/blogPosts";
+import { SEO_LANGUAGES, getHubLanguageAlternates } from "@/config/seoLocales";
 import { absoluteUrl } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const updated = "2026-12-30";
+
+  const hubAlternates = getHubLanguageAlternates();
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -19,15 +22,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: updated,
       changeFrequency: "weekly",
       priority: 1,
-      alternates: { languages: { en: absoluteUrl("/"), hi: absoluteUrl("/hi") } },
+      alternates: { languages: hubAlternates },
     },
-    {
-      url: absoluteUrl("/hi"),
+    ...SEO_LANGUAGES.map((item) => ({
+      url: absoluteUrl(`/${item.lang}`),
       lastModified: updated,
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 0.9,
-      alternates: { languages: { en: absoluteUrl("/"), hi: absoluteUrl("/hi") } },
-    },
+      alternates: { languages: hubAlternates },
+    })),
     { url: absoluteUrl("/country"), lastModified: updated, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/blog"), lastModified: updated, changeFrequency: "weekly", priority: 0.85 },
     { url: absoluteUrl("/about"), lastModified: updated, changeFrequency: "monthly", priority: 0.6 },

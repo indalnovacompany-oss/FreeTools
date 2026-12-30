@@ -2,17 +2,14 @@ import type { Metadata } from "next";
 import { HomeClient } from "@/components/home/HomeClient";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_CONFIG, DEFAULT_OG_IMAGE, absoluteUrl } from "@/config/site";
+import { getHubLanguageAlternates, SEO_LANG_CODES } from "@/config/seoLocales";
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.name} — Free Online Tools for Everyday Work`,
   description: SITE_CONFIG.description,
   alternates: {
     canonical: absoluteUrl("/"),
-    languages: {
-      en: absoluteUrl("/"),
-      hi: absoluteUrl("/hi"),
-      "x-default": absoluteUrl("/"),
-    },
+    languages: getHubLanguageAlternates(),
   },
   openGraph: {
     title: `${SITE_CONFIG.name} — Free Online Tools for Everyday Work`,
@@ -36,7 +33,7 @@ const websiteJsonLd = {
   name: SITE_CONFIG.name,
   url: SITE_CONFIG.url,
   description: SITE_CONFIG.description,
-  inLanguage: ["en", "hi"],
+  inLanguage: ["en", ...SEO_LANG_CODES],
 };
 
 const organizationJsonLd = {
