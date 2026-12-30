@@ -1,7 +1,103 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Copy, Check, RefreshCw, Play, Pause, RotateCcw, Flag } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Copy, Check, RefreshCw, Play, Pause, RotateCcw, Flag, Maximize2, Minimize2 } from "lucide-react";
+
+const TIMER_BGS = [
+  {
+    id: "classic",
+    label: "Classic",
+    swatch: "linear-gradient(135deg, #F8F7F2 0%, #E5E8DC 100%)",
+    style: { background: "var(--bg-subtle)", color: "var(--ink)" },
+    subColor: "var(--ink-3)",
+    barBg: "rgba(54,66,48,0.14)",
+    barFill: "var(--primary)",
+    border: "1px solid var(--line)",
+  },
+  {
+    id: "forest",
+    label: "Forest",
+    swatch: "linear-gradient(135deg, #222C1F 0%, #44553B 100%)",
+    style: { background: "linear-gradient(135deg, #222C1F 0%, #3F4F37 100%)", color: "#F8F7F2" },
+    subColor: "#C5D1B8",
+    barBg: "rgba(248,247,242,0.18)",
+    barFill: "#E4BD62",
+    border: "1px solid rgba(163,178,145,0.35)",
+  },
+  {
+    id: "golden",
+    label: "Golden",
+    swatch: "linear-gradient(135deg, #F0DA8B 0%, #E0B24F 100%)",
+    style: { background: "linear-gradient(135deg, #F0DA8B 0%, #E0B24F 100%)", color: "#1C2418" },
+    subColor: "#3D4936",
+    barBg: "rgba(28,36,24,0.14)",
+    barFill: "#263022",
+    border: "1px solid rgba(140,106,29,0.28)",
+  },
+  {
+    id: "ocean",
+    label: "Ocean",
+    swatch: "linear-gradient(135deg, #0E2940 0%, #1F6080 100%)",
+    style: { background: "linear-gradient(135deg, #0E2940 0%, #1F6080 100%)", color: "#F8FAFC" },
+    subColor: "#BAE6FD",
+    barBg: "rgba(255,255,255,0.2)",
+    barFill: "#7DD3FC",
+    border: "1px solid rgba(125,211,252,0.3)",
+  },
+  {
+    id: "sunset",
+    label: "Sunset",
+    swatch: "linear-gradient(135deg, #4A2237 0%, #9E473E 58%, #DA8A4F 100%)",
+    style: { background: "linear-gradient(135deg, #4A2237 0%, #9E473E 58%, #DA8A4F 100%)", color: "#FFF8F0" },
+    subColor: "#FDE6D2",
+    barBg: "rgba(255,248,240,0.2)",
+    barFill: "#FDE68A",
+    border: "1px solid rgba(253,230,138,0.28)",
+  },
+  {
+    id: "midnight",
+    label: "Midnight",
+    swatch: "linear-gradient(135deg, #090D16 0%, #1E293B 100%)",
+    style: { background: "linear-gradient(135deg, #090D16 0%, #1E293B 100%)", color: "#F8FAFC" },
+    subColor: "#94A3B8",
+    barBg: "rgba(248,250,252,0.16)",
+    barFill: "#E4BD62",
+    border: "1px solid rgba(148,163,184,0.25)",
+  },
+] as const;
+
+const TIMER_PRESETS = [
+  { label: "10m", mins: 10 },
+  { label: "25m", mins: 25 },
+  { label: "50m", mins: 50 },
+  { label: "90m", mins: 90 },
+  { label: "2h", mins: 120 },
+  { label: "3h", mins: 180 },
+  { label: "4h", mins: 240 },
+  { label: "6h", mins: 360 },
+];
+
+function playDoneChime() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    [523.25, 659.25, 783.99].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.16);
+      osc.stop(ctx.currentTime + idx * 0.16 + 0.6);
+    });
+  } catch {
+    // Ignore autoplay errors silently
+  }
+}
 
 function utf8ToBase64(str: string): string {
   const bytes = new TextEncoder().encode(str);
@@ -45,7 +141,7 @@ export function UtilSuite({ toolId }: { toolId: string }) {
 
   // JSON / Base64 / URL
   const [textIn, setTextIn] = useState(
-    toolId === "json-formatter" ? '{"name":"iLove Free Tool","free":true,"tools":45}' : "https://ilovefreetool.in/?q=hello world"
+    toolId === "json-formatter" ? '{"name":"iLove Free Tool","free":true,"tools":92}' : "https://ilovefreetool.in/?q=hello world"
   );
   const [textOut, setTextOut] = useState("");
   const [err, setErr] = useState("");
@@ -71,16 +167,41 @@ export function UtilSuite({ toolId }: { toolId: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [swRun]);
 
-  // Pomodoro / Countdown
+  // Pomodoro / Countdown (supports 1 min up to 24 hours + 6 background themes)
   const [mins, setMins] = useState(25);
   const [secLeft, setSecLeft] = useState(25 * 60);
   const [tmRun, setTmRun] = useState(false);
+  const [tmDone, setTmDone] = useState(false);
+  const [customHours, setCustomHours] = useState("2");
+  const [customMins, setCustomMins] = useState("0");
+  const [timerBg, setTimerBg] = useState<string>("classic");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const timerBoxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (toolId !== "study-timer") return;
+    try {
+      const saved = localStorage.getItem("ilft_timer_bg");
+      if (saved && TIMER_BGS.some((b) => b.id === saved)) setTimerBg(saved);
+    } catch {
+      // ignore storage errors
+    }
+  }, [toolId]);
+
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onFs);
+    return () => document.removeEventListener("fullscreenchange", onFs);
+  }, []);
+
   useEffect(() => {
     if (!tmRun) return;
     const id = setInterval(() => {
       setSecLeft((s) => {
         if (s <= 1) {
           setTmRun(false);
+          setTmDone(true);
+          playDoneChime();
           return 0;
         }
         return s - 1;
@@ -250,26 +371,208 @@ export function UtilSuite({ toolId }: { toolId: string }) {
     const hh = Math.floor(secLeft / 3600);
     const mm = Math.floor((secLeft % 3600) / 60);
     const ss = secLeft % 60;
+    const totalSec = Math.max(1, mins * 60);
+    const pctLeft = Math.max(0, Math.min(100, (secLeft / totalSec) * 100));
+    const activeBg = TIMER_BGS.find((b) => b.id === timerBg) || TIMER_BGS[0];
+
+    const applyMinutes = (m: number) => {
+      const clamped = Math.max(1, Math.min(1440, Math.round(m)));
+      setTmRun(false);
+      setTmDone(false);
+      setMins(clamped);
+      setSecLeft(clamped * 60);
+      setCustomHours(String(Math.floor(clamped / 60)));
+      setCustomMins(String(clamped % 60));
+    };
+
+    const applyCustom = () => {
+      const h = Math.max(0, Math.min(24, Number(customHours) || 0));
+      const m = Math.max(0, Math.min(1440, Number(customMins) || 0));
+      const total = h * 60 + m;
+      if (total >= 1) applyMinutes(total);
+    };
+
+    const selectBg = (id: string) => {
+      setTimerBg(id);
+      try {
+        localStorage.setItem("ilft_timer_bg", id);
+      } catch {
+        // ignore storage errors
+      }
+    };
+
+    const toggleFullscreen = async () => {
+      try {
+        if (!document.fullscreenElement && timerBoxRef.current) {
+          await timerBoxRef.current.requestFullscreen();
+        } else if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        }
+      } catch {
+        // ignore browsers without fullscreen support
+      }
+    };
+
     return (
-      <div className="space-y-6 text-center">
-        <div className="flex flex-wrap justify-center gap-2">
-          {[10, 25, 50, 90].map((m) => (
-            <button key={m} type="button" onClick={() => { setTmRun(false); setMins(m); setSecLeft(m * 60); }} className="px-3.5 py-1.5 rounded-full text-xs font-medium border border-[var(--line)] bg-[var(--bg-subtle)] hover:border-[var(--primary)] cursor-pointer">
-              {m}m
+      <div className="space-y-5">
+        {/* Quick Presets up to 6h */}
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+          {TIMER_PRESETS.map((p) => {
+            const active = mins === p.mins;
+            return (
+              <button
+                key={p.label}
+                type="button"
+                onClick={() => applyMinutes(p.mins)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                  active
+                    ? "border-[var(--primary)] bg-[var(--primary-soft)] text-[var(--primary)]"
+                    : "border-[var(--line)] bg-[var(--bg-subtle)] text-[var(--ink-2)] hover:border-[var(--primary)]"
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Custom Hours + Minutes (up to 24h / 1440 min) */}
+        <div className="flex flex-wrap items-end justify-center gap-2.5">
+          <div className="w-24">
+            <label className="block text-[11px] font-medium text-[var(--ink-3)] mb-1">Hours</label>
+            <input
+              type="number"
+              min={0}
+              max={24}
+              value={customHours}
+              onChange={(e) => setCustomHours(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] font-mono text-sm text-[var(--ink)] outline-none focus:border-[var(--primary)]"
+            />
+          </div>
+          <div className="w-24">
+            <label className="block text-[11px] font-medium text-[var(--ink-3)] mb-1">Minutes</label>
+            <input
+              type="number"
+              min={0}
+              max={1440}
+              value={customMins}
+              onChange={(e) => setCustomMins(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] font-mono text-sm text-[var(--ink)] outline-none focus:border-[var(--primary)]"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={applyCustom}
+            className="px-4 py-2 rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--ink)] cursor-pointer h-[38px]"
+          >
+            Set Time
+          </button>
+        </div>
+
+        {/* 6 Background Theme Swatches */}
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className="text-[11px] font-medium text-[var(--ink-3)] me-1">Background:</span>
+          {TIMER_BGS.map((bg) => {
+            const active = timerBg === bg.id;
+            return (
+              <button
+                key={bg.id}
+                type="button"
+                onClick={() => selectBg(bg.id)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium border transition cursor-pointer ${
+                  active
+                    ? "border-[var(--primary)] bg-[var(--surface)] text-[var(--ink)] ring-2 ring-[var(--primary)]/20"
+                    : "border-[var(--line)] bg-[var(--bg-subtle)] text-[var(--ink-2)] hover:border-[var(--line-strong)]"
+                }`}
+                aria-pressed={active}
+              >
+                <span
+                  className="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0"
+                  style={{ background: bg.swatch }}
+                />
+                <span>{bg.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Timer Display Card (Fullscreen capable) */}
+        <div
+          ref={timerBoxRef}
+          className={`relative rounded-2xl overflow-hidden transition-all duration-300 text-center flex flex-col items-center justify-center ${
+            isFullscreen ? "min-h-screen rounded-none p-8" : "py-10 sm:py-12 px-5"
+          }`}
+          style={{ ...activeBg.style, border: isFullscreen ? "none" : activeBg.border }}
+        >
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            className="absolute top-3.5 end-3.5 p-2 rounded-lg bg-black/10 hover:bg-black/20 transition cursor-pointer"
+            style={{ color: activeBg.style.color }}
+            aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen focus mode"}
+          >
+            {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </button>
+
+          <div
+            className="text-xs font-semibold uppercase tracking-widest mb-2"
+            style={{ color: activeBg.subColor }}
+          >
+            {tmDone ? "Time is up!" : tmRun ? "Focus mode active" : `${mins} min countdown`}
+          </div>
+
+          <div
+            className={`font-mono font-extrabold tabular-nums tracking-tight leading-none ${
+              isFullscreen
+                ? "text-7xl sm:text-9xl"
+                : hh > 0
+                  ? "text-4xl sm:text-6xl"
+                  : "text-5xl sm:text-7xl"
+            }`}
+          >
+            {hh > 0 ? `${pad(hh)}:` : ""}
+            {pad(mm)}:{pad(ss)}
+          </div>
+
+          {/* Controls stay accessible in fullscreen too */}
+          <div className="flex flex-wrap justify-center gap-2.5 mt-7">
+            <button
+              type="button"
+              onClick={() => {
+                if (secLeft === 0) {
+                  setSecLeft(mins * 60);
+                  setTmDone(false);
+                }
+                setTmRun((r) => !r);
+              }}
+              className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold cursor-pointer shadow-sm"
+            >
+              {tmRun ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              {tmRun ? "Pause" : secLeft === 0 ? "Restart" : "Start"}
             </button>
-          ))}
-        </div>
-        <div className="py-8 rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] font-mono text-5xl sm:text-7xl font-extrabold text-[var(--ink)] tabular-nums">
-          {hh > 0 ? `${pad(hh)}:` : ""}{pad(mm)}:{pad(ss)}
-        </div>
-        <div className="flex justify-center gap-3">
-          <button type="button" onClick={() => setTmRun((r) => !r)} className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
-            {tmRun ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-            {tmRun ? "Pause" : "Start"}
-          </button>
-          <button type="button" onClick={() => { setTmRun(false); setSecLeft(mins * 60); }} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] text-sm font-semibold cursor-pointer">
-            <RotateCcw className="w-4 h-4" /> Reset
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                setTmRun(false);
+                setTmDone(false);
+                setSecLeft(mins * 60);
+              }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/90 text-[#1C2418] hover:bg-white text-sm font-semibold cursor-pointer border border-black/10"
+            >
+              <RotateCcw className="w-4 h-4" /> Reset
+            </button>
+          </div>
+
+          {/* Bottom Progress Bar */}
+          <div
+            className="absolute bottom-0 inset-x-0 h-1.5"
+            style={{ background: activeBg.barBg }}
+          >
+            <div
+              className="h-full transition-all duration-700"
+              style={{ width: `${pctLeft}%`, background: activeBg.barFill }}
+            />
+          </div>
         </div>
       </div>
     );

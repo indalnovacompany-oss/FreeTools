@@ -542,8 +542,8 @@ export const TOOLS: ToolDefinition[] = [
   t({
     id: "study-timer", slug: "pomodoro-countdown-timer", category: "util", suite: "util",
     name: "Pomodoro & Timer", h1: "Pomodoro & Countdown Timer",
-    shortDesc: "Focus & custom countdown", longDesc: "Run 25m Pomodoro, 50m deep study, 90m mock test, or any custom countdown minutes.",
-    metaDescription: "Distraction-free Pomodoro and custom countdown timer for study, work, and events right in your browser.",
+    shortDesc: "Focus timer (up to 24h)", longDesc: "Run 10m to 6h presets or any custom countdown up to 24 hours with 6 background themes, fullscreen mode, and chime.",
+    metaDescription: "Distraction-free Pomodoro and custom countdown timer up to 24 hours with 6 background themes, fullscreen focus mode, and audio chime.",
     seoTitle: "Pomodoro & Countdown Timer Online Free",
     seoKeywords: ["pomodoro timer online", "countdown timer free"],
     applicationCategory: "EducationalApplication", icon: "Clock",
