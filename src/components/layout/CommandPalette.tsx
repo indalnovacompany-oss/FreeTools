@@ -4,14 +4,13 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, ArrowRight, X } from "lucide-react";
 import {
-  TOOLS,
   getCategoryById,
   getCategoryHref,
   getLiveToolsByCategory,
   getToolHref,
-  matchCategories,
 } from "@/config/tools";
-import { COUNTRIES, COUNTRY_TOOLS, getCountryBySlug, getCountryToolHref } from "@/config/countryTools";
+import { getCountryBySlug, getCountryToolHref } from "@/config/countryTools";
+import { getUnifiedSearchResults } from "@/config/search";
 import { useApp } from "@/components/providers/AppProvider";
 import { getLocalizedToolName } from "@/config/toolTranslations";
 import { ToolIcon } from "@/components/ui/ToolIcon";
@@ -32,46 +31,13 @@ export function CommandPalette() {
 
   if (!commandOpen) return null;
 
-  const q = query.trim().toLowerCase();
-  const matchedCategories = matchCategories(q, t.catNames);
-  const matchedCategoryIds = new Set(matchedCategories.map((c) => c.id));
-  const matchedCountries =
-    q.length >= 2
-      ? COUNTRIES.filter((c) => {
-          const name = c.name.toLowerCase();
-          return (
-            c.slug === q ||
-            c.code.toLowerCase() === q ||
-            (q === "usa" && c.slug === "us") ||
-            (q.length >= 3 && (name.includes(q) || c.slug.includes(q)))
-          );
-        })
-      : [];
-
-  const matches = TOOLS.filter((tool) => {
-    if (!q) return true;
-    const cat = getCategoryById(tool.category);
-    return (
-      matchedCategoryIds.has(tool.category) ||
-      tool.name.toLowerCase().includes(q) ||
-      getLocalizedToolName(tool, localeCode).toLowerCase().includes(q) ||
-      tool.shortDesc.toLowerCase().includes(q) ||
-      cat.name.toLowerCase().includes(q) ||
-      (t.catNames[tool.category] || "").toLowerCase().includes(q) ||
-      tool.seoKeywords.some((k) => k.toLowerCase().includes(q))
-    );
-  });
-
-  const countryMatches = q
-    ? COUNTRY_TOOLS.filter((ct) => {
-        const c = getCountryBySlug(ct.country);
-        return (
-          ct.name.toLowerCase().includes(q) ||
-          ct.shortDesc.toLowerCase().includes(q) ||
-          (c?.name.toLowerCase().includes(q) ?? false)
-        );
-      })
-    : [];
+  const {
+    matchedCategories,
+    matchedCountries,
+    coreTools: matches,
+    countryTools: countryMatches,
+    topActionHref,
+  } = getUnifiedSearchResults(query, localeCode, t.catNames);
 
   const navigate = (href: string) => {
     setCommandOpen(false);
@@ -81,20 +47,8 @@ export function CommandPalette() {
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Enter") return;
     e.preventDefault();
-    if (matchedCategories.length > 0) {
-      navigate(getCategoryHref(matchedCategories[0].id));
-      return;
-    }
-    if (matches.length > 0) {
-      navigate(getToolHref(matches[0]));
-      return;
-    }
-    if (matchedCountries.length > 0) {
-      navigate(`/country/${matchedCountries[0].slug}`);
-      return;
-    }
-    if (countryMatches.length > 0) {
-      navigate(getCountryToolHref(countryMatches[0]));
+    if (topActionHref) {
+      navigate(topActionHref);
     }
   };
 

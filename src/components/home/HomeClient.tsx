@@ -13,10 +13,10 @@ import {
   getLiveToolsByCategory,
   getToolById,
   getToolHref,
-  matchCategories,
 } from "@/config/tools";
 import { useApp } from "@/components/providers/AppProvider";
-import { COUNTRIES } from "@/config/countryTools";
+import { COUNTRIES, getCountryBySlug, getCountryToolHref } from "@/config/countryTools";
+import { getUnifiedSearchResults } from "@/config/search";
 import { getLocalizedToolName } from "@/config/toolTranslations";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { ToolIcon } from "@/components/ui/ToolIcon";
@@ -28,48 +28,31 @@ export function HomeClient() {
   const [query, setQuery] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const q = query.trim().toLowerCase();
-  const matchedCategories = matchCategories(q, t.catNames);
-  const matchedCategoryIds = new Set(matchedCategories.map((c) => c.id));
-  const matchedCountries =
-    q.length >= 2
-      ? COUNTRIES.filter((c) => {
-          const name = c.name.toLowerCase();
-          return (
-            c.slug === q ||
-            c.code.toLowerCase() === q ||
-            (q === "usa" && c.slug === "us") ||
-            (q.length >= 3 && (name.includes(q) || c.slug.includes(q)))
-          );
-        })
-      : [];
+  const q = query.trim();
+  const searchResults = getUnifiedSearchResults(q, localeCode, t.catNames);
+  const {
+    matchedCategories,
+    matchedCountries,
+    coreTools,
+    countryTools,
+    quickTools,
+    topActionHref,
+  } = searchResults;
 
-  const visibleTools = TOOLS.filter((tool) => {
-    const catOk = activeCat === "all" || tool.category === activeCat;
-    const localName = getLocalizedToolName(tool, localeCode).toLowerCase();
-    const queryOk =
-      !q ||
-      matchedCategoryIds.has(tool.category) ||
-      tool.name.toLowerCase().includes(q) ||
-      localName.includes(q) ||
-      tool.shortDesc.toLowerCase().includes(q) ||
-      tool.seoKeywords.some((k) => k.toLowerCase().includes(q));
-    return catOk && queryOk;
-  });
+  // When searching, always search across all 92 tools regardless of active tab.
+  const visibleCoreTools = q
+    ? coreTools
+    : TOOLS.filter((tool) => activeCat === "all" || tool.category === activeCat);
+  const visibleCountryTools = q ? countryTools : [];
+  const totalVisible = visibleCoreTools.length + visibleCountryTools.length;
+  const hasShortcuts =
+    matchedCategories.length > 0 || matchedCountries.length > 0 || quickTools.length > 0;
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Enter" || !q) return;
     e.preventDefault();
-    if (matchedCategories.length > 0) {
-      router.push(getCategoryHref(matchedCategories[0].id));
-      return;
-    }
-    if (matchedCountries.length === 1 && visibleTools.length === 0) {
-      router.push(`/country/${matchedCountries[0].slug}`);
-      return;
-    }
-    if (visibleTools.length === 1) {
-      router.push(getToolHref(visibleTools[0]));
+    if (topActionHref) {
+      router.push(topActionHref);
       return;
     }
     document.getElementById("all-tools")?.scrollIntoView({ behavior: "smooth" });
@@ -123,14 +106,14 @@ export function HomeClient() {
             )}
           </div>
 
-          {/* Smart Category / Country Shortcut */}
-          {(matchedCategories.length > 0 || matchedCountries.length > 0) && (
+          {/* Smart Shortcuts for All Categories, Countries & Tools */}
+          {hasShortcuts && (
             <div className="flex flex-wrap items-center justify-center gap-2 animate-fade-up">
               {matchedCategories.map((cat) => {
                 const count = getLiveToolsByCategory(cat.id).length;
                 return (
                   <Link
-                    key={cat.id}
+                    key={`cat-${cat.id}`}
                     href={getCategoryHref(cat.id)}
                     className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] hover:bg-[var(--bg-subtle)] text-xs sm:text-sm font-medium text-[var(--ink)] shadow-sm transition group"
                   >
@@ -150,7 +133,7 @@ export function HomeClient() {
 
               {matchedCountries.map((c) => (
                 <Link
-                  key={c.slug}
+                  key={`country-${c.slug}`}
                   href={`/country/${c.slug}`}
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] hover:bg-[var(--bg-subtle)] text-xs sm:text-sm font-medium text-[var(--ink)] shadow-sm transition group"
                 >
@@ -161,6 +144,29 @@ export function HomeClient() {
                   <ArrowRight className="w-3.5 h-3.5 text-[var(--primary)] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               ))}
+
+              {quickTools.map((qt) => {
+                const cat = qt.category ? getCategoryById(qt.category) : null;
+                return (
+                  <Link
+                    key={qt.id}
+                    href={qt.href}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] hover:bg-[var(--bg-subtle)] text-xs sm:text-sm font-medium text-[var(--ink)] shadow-sm transition group"
+                  >
+                    {qt.kind === "core" && cat && qt.icon ? (
+                      <span
+                        className={`w-6 h-6 rounded-lg inline-flex items-center justify-center shrink-0 border ${cat.accentBgClass} ${cat.accentTextClass} ${cat.accentBorderClass}`}
+                      >
+                        <ToolIcon name={qt.icon} className="w-3.5 h-3.5" />
+                      </span>
+                    ) : (
+                      <CountryFlag code={qt.countryCode || "US"} className="w-5 h-3.5" />
+                    )}
+                    <span className="truncate max-w-[200px] sm:max-w-none">{qt.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--primary)] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                );
+              })}
             </div>
           )}
         </div>
@@ -171,23 +177,29 @@ export function HomeClient() {
         <div className="flex items-center justify-start gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
           <button
             type="button"
-            onClick={() => setActiveCat("all")}
+            onClick={() => {
+              setActiveCat("all");
+              if (q) setQuery("");
+            }}
             className={`px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
-              activeCat === "all"
+              q || activeCat === "all"
                 ? "bg-[var(--ink)] text-[var(--surface)]"
                 : "bg-[var(--surface)] border border-[var(--line)] text-[var(--ink-2)] hover:border-[var(--line-strong)]"
             }`}
           >
-            {t.allTools}
+            {q ? `${t.allTools} (${totalVisible})` : t.allTools}
           </button>
 
           {CATEGORIES.map((cat) => {
-            const active = activeCat === cat.id;
+            const active = !q && activeCat === cat.id;
             return (
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setActiveCat(cat.id)}
+                onClick={() => {
+                  setActiveCat(cat.id);
+                  if (q) setQuery("");
+                }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
                   active
                     ? "bg-[var(--ink)] text-[var(--surface)]"
@@ -202,9 +214,9 @@ export function HomeClient() {
         </div>
 
         {/* Mobile: clean 2-column compact tiles. Desktop: airy 4-column cards */}
-        {visibleTools.length > 0 ? (
+        {totalVisible > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-            {visibleTools.map((tool) => {
+            {visibleCoreTools.map((tool) => {
               const cat = getCategoryById(tool.category);
               return (
                 <Link
@@ -223,6 +235,29 @@ export function HomeClient() {
                     </h3>
                     <p className="hidden sm:block text-xs text-[var(--ink-3)] mt-1 truncate">
                       {tool.shortDesc}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+
+            {visibleCountryTools.map((ct) => {
+              const c = getCountryBySlug(ct.country);
+              return (
+                <Link
+                  key={ct.id}
+                  href={getCountryToolHref(ct)}
+                  className="tool-card p-3.5 sm:p-5 flex flex-col items-start gap-2.5 sm:gap-3.5 group"
+                >
+                  <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl inline-flex items-center justify-center border border-[var(--line)] bg-[var(--bg-subtle)] transition-transform duration-200 group-hover:scale-105">
+                    <CountryFlag code={c?.code || "US"} className="w-5 h-3.5" />
+                  </span>
+                  <div className="min-w-0 w-full">
+                    <h3 className="text-[13px] sm:text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--primary)] transition leading-snug">
+                      {ct.name}
+                    </h3>
+                    <p className="hidden sm:block text-xs text-[var(--ink-3)] mt-1 truncate">
+                      {c?.name} · {ct.shortDesc}
                     </p>
                   </div>
                 </Link>
