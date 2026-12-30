@@ -12,6 +12,7 @@ import {
   getToolHref,
 } from "@/config/tools";
 import { useApp } from "@/components/providers/AppProvider";
+import { getLocalizedToolName } from "@/config/toolTranslations";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 
 const Skeleton = () => (
@@ -27,9 +28,11 @@ const UtilSuite = dynamic(() => import("./widgets/UtilSuite").then((m) => m.Util
 const QrWidget = dynamic(() => import("./widgets/QrWidget").then((m) => m.QrWidget), { loading: Skeleton });
 const BarcodeWidget = dynamic(() => import("./widgets/BarcodeWidget").then((m) => m.BarcodeWidget), { loading: Skeleton });
 const TextToPdfWidget = dynamic(() => import("./widgets/TextToPdfWidget").then((m) => m.TextToPdfWidget), { loading: Skeleton });
+const CurrencyConverterWidget = dynamic(() => import("./widgets/CurrencyConverterWidget").then((m) => m.CurrencyConverterWidget), { loading: Skeleton });
+const AmazonShippingWidget = dynamic(() => import("./widgets/AmazonShippingWidget").then((m) => m.AmazonShippingWidget), { loading: Skeleton });
 
 export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
-  const { t, recordRecentTool } = useApp();
+  const { t, localeCode, recordRecentTool } = useApp();
   const cat = getCategoryById(tool.category);
   const related = getRelatedTools(tool, 4);
 
@@ -53,6 +56,10 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
         return <QrWidget />;
       case "barcode":
         return <BarcodeWidget />;
+      case "currency":
+        return <CurrencyConverterWidget />;
+      case "amazon":
+        return <AmazonShippingWidget />;
       default:
         return <UtilSuite toolId={tool.id} />;
     }
@@ -70,7 +77,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
           {cat.name}
         </Link>
         <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
-        <span className="text-[var(--ink)] font-medium truncate">{tool.name}</span>
+        <span className="text-[var(--ink)] font-medium truncate">{getLocalizedToolName(tool, localeCode)}</span>
       </nav>
 
       <header className="flex items-center gap-3.5 sm:gap-4 no-print">
@@ -115,7 +122,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
                   >
                     <ToolIcon name={item.icon} className="w-4 h-4" />
                   </span>
-                  <span className="text-xs sm:text-sm font-medium text-[var(--ink)] leading-snug">{item.name}</span>
+                  <span className="text-xs sm:text-sm font-medium text-[var(--ink)] leading-snug">{getLocalizedToolName(item, localeCode)}</span>
                 </Link>
               );
             })}

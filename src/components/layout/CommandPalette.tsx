@@ -4,11 +4,14 @@ import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, ArrowRight, X } from "lucide-react";
 import { TOOLS, getCategoryById, getToolHref } from "@/config/tools";
+import { COUNTRY_TOOLS, getCountryBySlug, getCountryToolHref } from "@/config/countryTools";
 import { useApp } from "@/components/providers/AppProvider";
+import { getLocalizedToolName } from "@/config/toolTranslations";
 import { ToolIcon } from "@/components/ui/ToolIcon";
+import { CountryFlag } from "@/components/ui/CountryFlag";
 
 export function CommandPalette() {
-  const { commandOpen, setCommandOpen, t } = useApp();
+  const { commandOpen, setCommandOpen, t, localeCode } = useApp();
   const [query, setQuery] = useState("");
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -28,11 +31,23 @@ export function CommandPalette() {
     const cat = getCategoryById(tool.category);
     return (
       tool.name.toLowerCase().includes(q) ||
+      getLocalizedToolName(tool, localeCode).toLowerCase().includes(q) ||
       tool.shortDesc.toLowerCase().includes(q) ||
       cat.name.toLowerCase().includes(q) ||
       tool.seoKeywords.some((k) => k.toLowerCase().includes(q))
     );
   });
+
+  const countryMatches = q
+    ? COUNTRY_TOOLS.filter((ct) => {
+        const c = getCountryBySlug(ct.country);
+        return (
+          ct.name.toLowerCase().includes(q) ||
+          ct.shortDesc.toLowerCase().includes(q) ||
+          (c?.name.toLowerCase().includes(q) ?? false)
+        );
+      })
+    : [];
 
   const navigate = (href: string) => {
     setCommandOpen(false);
@@ -83,7 +98,9 @@ export function CommandPalette() {
                   <ToolIcon name={tool.icon} className="w-4 h-4" />
                 </span>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-semibold text-[var(--ink)] truncate">{tool.name}</div>
+                  <div className="text-sm font-semibold text-[var(--ink)] truncate">
+                    {getLocalizedToolName(tool, localeCode)}
+                  </div>
                   <div className="text-xs text-[var(--ink-3)] truncate">{tool.shortDesc}</div>
                 </div>
                 <span className="hidden sm:inline font-mono text-[11px] text-[var(--ink-3)]">{t.catNames[tool.category]}</span>
@@ -91,7 +108,30 @@ export function CommandPalette() {
               </button>
             );
           })}
-          {matches.length === 0 && (
+
+          {countryMatches.map((ct) => {
+            const c = getCountryBySlug(ct.country);
+            return (
+              <button
+                key={ct.id}
+                type="button"
+                onClick={() => navigate(getCountryToolHref(ct))}
+                className="w-full flex items-center gap-3 p-2.5 rounded-xl hover:bg-[var(--surface-muted)] text-start transition cursor-pointer group"
+              >
+                <span className="w-9 h-9 rounded-lg inline-flex items-center justify-center shrink-0 border border-[var(--line)] bg-[var(--bg-subtle)]">
+                  <CountryFlag code={c?.code || "US"} className="w-5 h-3.5" />
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="text-sm font-semibold text-[var(--ink)] truncate">{ct.name}</div>
+                  <div className="text-xs text-[var(--ink-3)] truncate">{ct.shortDesc}</div>
+                </div>
+                <span className="hidden sm:inline font-mono text-[11px] text-[var(--ink-3)]">{c?.name}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[var(--ink-3)] opacity-0 group-hover:opacity-100 transition shrink-0" />
+              </button>
+            );
+          })}
+
+          {matches.length === 0 && countryMatches.length === 0 && (
             <div className="py-10 text-center text-sm text-[var(--ink-3)]">{t.noResults}</div>
           )}
         </div>

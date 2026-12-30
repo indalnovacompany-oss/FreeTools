@@ -32,10 +32,10 @@ export function Header() {
         <div className="flex items-center gap-6 min-w-0 flex-1">
           <BrandLogo />
 
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1" aria-label="Main navigation">
             <Link
               href="/#all-tools"
-              className="px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition"
+              className="px-2.5 lg:px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition"
             >
               {t.navTools}
             </Link>
@@ -44,7 +44,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => setCatOpen((o) => !o)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 lg:px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition cursor-pointer"
                 aria-expanded={catOpen}
               >
                 {t.navCategories}
@@ -76,10 +76,28 @@ export function Header() {
             </div>
 
             <Link
-              href="/#faq"
-              className="px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition"
+              href="/country"
+              className="px-2.5 lg:px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition"
             >
-              {t.navFaq}
+              Countries
+            </Link>
+            <Link
+              href="/blog"
+              className="px-2.5 lg:px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition"
+            >
+              {t.navBlog}
+            </Link>
+            <Link
+              href="/about"
+              className="px-2.5 lg:px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition"
+            >
+              {t.navAbout}
+            </Link>
+            <Link
+              href="/contact"
+              className="px-2.5 lg:px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition"
+            >
+              {t.navContact}
             </Link>
           </nav>
         </div>
@@ -133,6 +151,21 @@ export function Header() {
               <span className="text-sm font-medium text-[var(--ink)]">{t.catNames[cat.id]}</span>
             </Link>
           ))}
+
+          <div className="pt-2 mt-2 border-t border-[var(--line)] grid grid-cols-4 gap-1.5 text-center text-xs font-medium">
+            <Link href="/country" onClick={() => setMobileOpen(false)} className="py-2 rounded-lg bg-[var(--bg-subtle)] text-[var(--ink)]">
+              Countries
+            </Link>
+            <Link href="/blog" onClick={() => setMobileOpen(false)} className="py-2 rounded-lg bg-[var(--bg-subtle)] text-[var(--ink)]">
+              {t.navBlog}
+            </Link>
+            <Link href="/about" onClick={() => setMobileOpen(false)} className="py-2 rounded-lg bg-[var(--bg-subtle)] text-[var(--ink)]">
+              {t.navAbout}
+            </Link>
+            <Link href="/contact" onClick={() => setMobileOpen(false)} className="py-2 rounded-lg bg-[var(--bg-subtle)] text-[var(--ink)]">
+              {t.navContact}
+            </Link>
+          </div>
         </div>
       )}
     </header>

@@ -18,7 +18,7 @@ export interface ToolDefinition {
   icon: string;
   popular?: boolean;
   /** Which lazy widget module renders this tool */
-  suite: "pdf" | "money" | "calc" | "text" | "util" | "qr" | "barcode" | "text-to-pdf";
+  suite: "pdf" | "money" | "calc" | "text" | "util" | "qr" | "barcode" | "text-to-pdf" | "currency" | "amazon";
 }
 
 export interface CategoryMeta {
@@ -289,6 +289,24 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: "Tip & Bill Split Calculator Online Free",
     seoKeywords: ["bill split calculator", "tip calculator"],
     applicationCategory: "UtilitiesApplication", icon: "Users",
+  }),
+  t({
+    id: "currency-converter", slug: "currency-converter", category: "money", suite: "currency",
+    name: "Currency Converter", h1: "Free Live Currency Converter",
+    shortDesc: "USD, INR, EUR, GBP & more", longDesc: "Convert between 12 major world currencies using free ECB exchange rates with instant offline fallback.",
+    metaDescription: "Convert INR, USD, EUR, GBP, CAD, AUD, BRL, TRY, JPY, KRW, AED, and SGD using free ECB exchange rates with no sign-up.",
+    seoTitle: "Currency Converter Free — Live USD, INR, EUR, GBP Rates",
+    seoKeywords: ["currency converter", "usd to inr converter", "live exchange rate calculator"],
+    applicationCategory: "BusinessApplication", icon: "ArrowLeftRight", popular: true,
+  }),
+  t({
+    id: "amazon-shipping", slug: "amazon-shipping-calculator", category: "money", suite: "amazon",
+    name: "Amazon Seller Fee Calc", h1: "Amazon Shipping & Seller Fee Calculator",
+    shortDesc: "Referral, shipping & profit", longDesc: "Estimate Amazon seller referral fees, closing fees, shipping weight-handling slabs, GST, and net profit.",
+    metaDescription: "Estimate Amazon India seller fees including Easy Ship, FBA, or Self-Ship weight slabs, referral fee, closing fee, GST on fees, and net profit.",
+    seoTitle: "Amazon Shipping & Seller Fee Calculator — Profit Estimator",
+    seoKeywords: ["amazon shipping charges calculator", "amazon seller fee calculator india", "amazon fba easy ship calculator"],
+    applicationCategory: "BusinessApplication", icon: "Package",
   }),
 
   // ── 3. STUDENT & DAILY CALCULATORS (10) ────────────────────────────────────

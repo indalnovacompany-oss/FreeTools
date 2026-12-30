@@ -46,6 +46,8 @@ import {
   Timer,
   Clock,
   Dices,
+  ArrowLeftRight,
+  Package,
   type LucideProps,
 } from "lucide-react";
 
@@ -97,6 +99,8 @@ const ICON_MAP: Record<string, React.ComponentType<LucideProps>> = {
   Timer,
   Clock,
   Dices,
+  ArrowLeftRight,
+  Package,
 };
 
 export function ToolIcon({

@@ -6,17 +6,19 @@ import { Search, ChevronDown } from "lucide-react";
 import {
   CATEGORIES,
   TOOLS,
-  FAQS,
   CategoryId,
   getCategoryById,
   getToolById,
   getToolHref,
 } from "@/config/tools";
 import { useApp } from "@/components/providers/AppProvider";
+import { COUNTRIES } from "@/config/countryTools";
+import { getLocalizedToolName } from "@/config/toolTranslations";
+import { CountryFlag } from "@/components/ui/CountryFlag";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 
 export function HomeClient() {
-  const { t, recentToolIds } = useApp();
+  const { t, localeCode, recentToolIds } = useApp();
   const [activeCat, setActiveCat] = useState<"all" | CategoryId>("all");
   const [query, setQuery] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -24,9 +26,11 @@ export function HomeClient() {
   const q = query.trim().toLowerCase();
   const visibleTools = TOOLS.filter((tool) => {
     const catOk = activeCat === "all" || tool.category === activeCat;
+    const localName = getLocalizedToolName(tool, localeCode).toLowerCase();
     const queryOk =
       !q ||
       tool.name.toLowerCase().includes(q) ||
+      localName.includes(q) ||
       tool.shortDesc.toLowerCase().includes(q) ||
       tool.seoKeywords.some((k) => k.toLowerCase().includes(q));
     return catOk && queryOk;
@@ -67,7 +71,7 @@ export function HomeClient() {
                 onClick={() => setQuery("")}
                 className="text-xs font-medium text-[var(--ink-3)] hover:text-[var(--ink)] px-2.5 cursor-pointer"
               >
-                Clear
+                {t.clearBtn}
               </button>
             ) : (
               <a
@@ -134,7 +138,7 @@ export function HomeClient() {
                   </span>
                   <div className="min-w-0 w-full">
                     <h3 className="text-[13px] sm:text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--primary)] transition leading-snug">
-                      {tool.name}
+                      {getLocalizedToolName(tool, localeCode)}
                     </h3>
                     <p className="hidden sm:block text-xs text-[var(--ink-3)] mt-1 truncate">
                       {tool.shortDesc}
@@ -155,7 +159,7 @@ export function HomeClient() {
               }}
               className="text-xs font-semibold text-[var(--primary)] hover:underline cursor-pointer"
             >
-              Show all tools
+              {t.showAllBtn}
             </button>
           </div>
         )}
@@ -181,7 +185,7 @@ export function HomeClient() {
                       <ToolIcon name={tool.icon} className="w-4 h-4" />
                     </span>
                     <span className="text-xs sm:text-sm font-medium text-[var(--ink)] leading-snug">
-                      {tool.name}
+                      {getLocalizedToolName(tool, localeCode)}
                     </span>
                   </Link>
                 );
@@ -205,7 +209,7 @@ export function HomeClient() {
                     >
                       <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
                     </span>
-                    <span className="text-sm font-medium text-[var(--ink)] truncate">{tool.name}</span>
+                    <span className="text-sm font-medium text-[var(--ink)] truncate">{getLocalizedToolName(tool, localeCode)}</span>
                   </Link>
                 );
               })}
@@ -214,11 +218,35 @@ export function HomeClient() {
         </div>
       )}
 
+      {/* ── COUNTRY-SPECIFIC TOOLS (9 COUNTRIES) ─────────────────────────── */}
+      {!q && activeCat === "all" && (
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)]">Country tools</h2>
+            <Link href="/country" className="text-xs font-medium text-[var(--primary)] hover:underline">
+              {t.viewAll}
+            </Link>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {COUNTRIES.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/country/${c.slug}`}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] text-xs sm:text-sm font-medium text-[var(--ink)] transition"
+              >
+                <CountryFlag code={c.code} className="w-5 h-3.5" />
+                <span>{c.name}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ── SIMPLE FAQ ───────────────────────────────────────────────────── */}
       <section id="faq" className="max-w-2xl mx-auto space-y-3 sm:space-y-4 scroll-mt-20">
         <h2 className="text-base sm:text-lg font-semibold text-center text-[var(--ink)]">{t.faqTitle}</h2>
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] divide-y divide-[var(--line)] overflow-hidden">
-          {FAQS.map((item, idx) => {
+          {t.faqs.map((item, idx) => {
             const open = openFaq === idx;
             return (
               <div key={item.q}>

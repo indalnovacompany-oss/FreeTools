@@ -6,36 +6,35 @@ import {
   getCategoryHref,
   isCategoryIndexable,
 } from "@/config/tools";
+import { COUNTRIES, COUNTRY_TOOLS, getCountryToolHref } from "@/config/countryTools";
+import { BLOG_POSTS } from "@/config/blogPosts";
 import { absoluteUrl } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const homeDate = "2026-12-29";
+  const updated = "2026-12-30";
 
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: absoluteUrl("/"),
-      lastModified: homeDate,
+      lastModified: updated,
       changeFrequency: "weekly",
       priority: 1,
-      alternates: {
-        languages: {
-          en: absoluteUrl("/"),
-          hi: absoluteUrl("/hi"),
-        },
-      },
+      alternates: { languages: { en: absoluteUrl("/"), hi: absoluteUrl("/hi") } },
     },
     {
       url: absoluteUrl("/hi"),
-      lastModified: homeDate,
+      lastModified: updated,
       changeFrequency: "weekly",
       priority: 0.9,
-      alternates: {
-        languages: {
-          en: absoluteUrl("/"),
-          hi: absoluteUrl("/hi"),
-        },
-      },
+      alternates: { languages: { en: absoluteUrl("/"), hi: absoluteUrl("/hi") } },
     },
+    { url: absoluteUrl("/country"), lastModified: updated, changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/blog"), lastModified: updated, changeFrequency: "weekly", priority: 0.85 },
+    { url: absoluteUrl("/about"), lastModified: updated, changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/contact"), lastModified: updated, changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/privacy-policy"), lastModified: updated, changeFrequency: "monthly", priority: 0.5 },
+    { url: absoluteUrl("/terms"), lastModified: updated, changeFrequency: "monthly", priority: 0.5 },
+    { url: absoluteUrl("/disclaimer"), lastModified: updated, changeFrequency: "monthly", priority: 0.5 },
   ];
 
   const categoryPages: MetadataRoute.Sitemap = CATEGORIES.filter((cat) =>
@@ -54,5 +53,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: tool.popular ? 0.9 : 0.8,
   }));
 
-  return [...staticPages, ...categoryPages, ...liveToolPages];
+  const countryHubPages: MetadataRoute.Sitemap = COUNTRIES.map((c) => ({
+    url: absoluteUrl(`/country/${c.slug}`),
+    lastModified: updated,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  const countryToolPages: MetadataRoute.Sitemap = COUNTRY_TOOLS.map((t) => ({
+    url: absoluteUrl(getCountryToolHref(t)),
+    lastModified: updated,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
+  const blogPostPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: absoluteUrl(`/blog/${post.slug}`),
+    lastModified: post.updatedAt,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
+  return [
+    ...staticPages,
+    ...categoryPages,
+    ...liveToolPages,
+    ...countryHubPages,
+    ...countryToolPages,
+    ...blogPostPages,
+  ];
 }
