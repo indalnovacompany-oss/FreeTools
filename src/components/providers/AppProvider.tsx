@@ -42,8 +42,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const savedTheme = localStorage.getItem("ilft_theme") as "light" | "dark" | null;
       if (savedTheme === "dark" || savedTheme === "light") {
         setTheme(savedTheme);
-      } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        setTheme("dark");
       }
       const savedRecent = localStorage.getItem("ilft_recent");
       if (savedRecent) {
