@@ -107,7 +107,7 @@ export default async function LocalizedHubPage({ params }: LangPageProps) {
           <span>{meta.nativeLabel}</span>
           <span className="text-[var(--ink-3)]">·</span>
           <ShieldCheck className="w-3.5 h-3.5 text-[#607157] dark:text-[#A3B291]" />
-          <span>118 Tools</span>
+          <span>119 Tools</span>
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-[var(--ink)]">

@@ -28,6 +28,7 @@ const UtilSuite = dynamic(() => import("./widgets/UtilSuite").then((m) => m.Util
 const QrWidget = dynamic(() => import("./widgets/QrWidget").then((m) => m.QrWidget), { loading: Skeleton });
 const BarcodeWidget = dynamic(() => import("./widgets/BarcodeWidget").then((m) => m.BarcodeWidget), { loading: Skeleton });
 const TextToPdfWidget = dynamic(() => import("./widgets/TextToPdfWidget").then((m) => m.TextToPdfWidget), { loading: Skeleton });
+const ImageToPdfWidget = dynamic(() => import("./widgets/ImageToPdfWidget").then((m) => m.ImageToPdfWidget), { loading: Skeleton });
 const CurrencyConverterWidget = dynamic(() => import("./widgets/CurrencyConverterWidget").then((m) => m.CurrencyConverterWidget), { loading: Skeleton });
 const AmazonShippingWidget = dynamic(() => import("./widgets/AmazonShippingWidget").then((m) => m.AmazonShippingWidget), { loading: Skeleton });
 const DevAiSuite = dynamic(() => import("./widgets/DevAiSuite").then((m) => m.DevAiSuite), { loading: Skeleton });
@@ -50,6 +51,8 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
         return <PdfSuite toolId={tool.id} />;
       case "text-to-pdf":
         return <TextToPdfWidget />;
+      case "image-to-pdf":
+        return <ImageToPdfWidget />;
       case "money":
         return <MoneySuite toolId={tool.id} />;
       case "calc":

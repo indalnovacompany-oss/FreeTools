@@ -164,6 +164,27 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoSection> = {
       { q: "Will retail scanners read these PNGs?", a: "Yes, when printed clearly at sufficient size with a white margin around the bars." },
     ],
   },
+  "image-to-pdf": {
+    whatItDoes: "Converts one or multiple JPG, PNG, WebP, GIF, or BMP images into a single clean PDF document directly inside your browser. Reorder images, pick A4, US Letter, or Fit-to-Image pages, choose orientation and margins, and download immediately.",
+    howToUse: [
+      "Drop or select one or more JPG, PNG, or WebP images.",
+      "Use the up/down arrows to arrange page order and remove any extra photos.",
+      "Choose Page Size (A4, Letter, or Fit to Image), Orientation, Margins, and output filename.",
+      "Click Download PDF to save your multi-page PDF locally.",
+    ],
+    formatsAndLimits: [
+      "Supports JPG/JPEG, PNG, WebP, GIF, and BMP images.",
+      "100% browser memory processing — no server upload cap or watermarks.",
+    ],
+    privacy: "Your photos are converted strictly inside your browser tab using pdf-lib and HTML5 Canvas. Nothing is ever uploaded to a server.",
+    faqs: [
+      { q: "Are my photos uploaded to any server?", a: "Never. Every image is embedded into the PDF locally inside your browser." },
+      { q: "Can I combine multiple JPG and PNG images into one PDF?", a: "Yes — select as many photos as needed, mix JPG/PNG/WebP freely, and reorder them before downloading." },
+      { q: "Will images get stretched or distorted?", a: "No. Images always scale proportionally to fit cleanly inside the chosen page size and margins." },
+      { q: "Is there a watermark added?", a: "No. Every downloaded PDF is completely clean and watermark-free." },
+    ],
+  },
+
   "cgpa-calculator": {
     whatItDoes: "CGPA to % converts grades using CBSE (×9.5), VTU ((−0.75)×10), Anna University (×10), 4.0, and 5.0 scale presets.",
     howToUse: ["Select your formula preset.", "Enter your CGPA.", "Click Copy to copy the percentage."],

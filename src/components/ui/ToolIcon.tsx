@@ -1,5 +1,6 @@
 import {
   FileText,
+  ImagePlus,
   Layers,
   Scissors,
   RotateCw,
@@ -71,6 +72,7 @@ import {
 
 const ICON_MAP: Record<string, React.ComponentType<LucideProps>> = {
   FileText,
+  ImagePlus,
   Layers,
   Scissors,
   RotateCw,

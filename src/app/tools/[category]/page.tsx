@@ -60,7 +60,7 @@ const CATEGORY_SEO_GUIDES: Record<
     overview:
       "Every PDF utility in this collection runs directly in your web browser with pdf-lib and native browser printing. Merge reports, split chapters, rotate sideways scans, remove extra pages, stamp page numbers or diagonal watermarks, and edit PDF metadata without uploading private files to any server.",
     faqs: [
-      { q: "Are PDF files uploaded anywhere?", a: "No. All 8 PDF tools run strictly inside your browser tab so sensitive documents never leave your device." },
+      { q: "Are PDF files uploaded anywhere?", a: "No. All 9 PDF tools run strictly inside your browser tab so sensitive documents never leave your device." },
       { q: "Do these tools add watermarks or require login?", a: "No. Downloads are completely watermark-free and require zero registration." },
       { q: "What size PDF can I edit?", a: "There is no server upload limit; maximum file size depends only on your device's available memory." },
     ],

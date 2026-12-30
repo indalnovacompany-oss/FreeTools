@@ -27,6 +27,7 @@ export interface ToolDefinition {
     | "qr"
     | "barcode"
     | "text-to-pdf"
+    | "image-to-pdf"
     | "currency"
     | "amazon"
     | "dev-ai"
@@ -149,7 +150,7 @@ const t = (
 });
 
 /**
- * 73 REAL, 100% BROWSER-SIDE WORKING CORE TOOLS (+ 45 country-specific tools in countryTools.ts = 118 total)
+ * 74 REAL, 100% BROWSER-SIDE WORKING CORE TOOLS (+ 45 country-specific tools in countryTools.ts = 119 total)
  * Zero image tools · Zero resume builder · Zero AI · Zero backend uploads
  */
 export const TOOLS: ToolDefinition[] = [
@@ -225,6 +226,15 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: "Text to PDF Converter Online Free",
     seoKeywords: ["text to pdf", "notes to pdf free"],
     applicationCategory: "UtilitiesApplication", icon: "FileText",
+  }),
+  t({
+    id: "image-to-pdf", slug: "image-to-pdf", category: "pdf", suite: "image-to-pdf",
+    name: "Image to PDF", h1: "Image to PDF Converter Online Free (JPG, PNG, WebP)",
+    shortDesc: "Combine photos into PDF", longDesc: "Convert JPG, PNG, and WebP images into a clean multi-page PDF with reordering, page size, and margin controls.",
+    metaDescription: "Convert multiple JPG, PNG, or WebP images into one clean PDF directly in your browser. Reorder photos, choose A4/Letter/Fit, and download instantly with zero upload.",
+    seoTitle: "Image to PDF Converter Online Free — JPG, PNG & WebP",
+    seoKeywords: ["image to pdf", "jpg to pdf converter free", "png to pdf online", "combine images into pdf"],
+    applicationCategory: "UtilitiesApplication", icon: "ImagePlus", popular: true,
   }),
 
   // ── 2. MONEY CALCULATORS (10) ──────────────────────────────────────────────
@@ -853,7 +863,7 @@ export function getRelatedTools(tool: ToolDefinition, limit = 4): ToolDefinition
 
 export const FAQS = [
   { q: "Are all tools free with no login?", a: "Yes. Every tool on iLove Free Tool is free with no account and no watermark." },
-  { q: "Do my PDFs or text get uploaded?", a: "No. All 118 tools process your files and inputs directly inside your browser — nothing is uploaded to a server." },
+  { q: "Do my PDFs or text get uploaded?", a: "No. All 119 tools process your files and inputs directly inside your browser — nothing is uploaded to a server." },
   { q: "Can I use it on mobile?", a: "Yes. Every page is mobile-first and works cleanly on phones, tablets, and desktops." },
   { q: "Can I change currency and language?", a: "Yes. Click the flag button at the top to switch countries, currencies, and languages." },
 ];
