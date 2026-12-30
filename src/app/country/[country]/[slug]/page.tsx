@@ -77,20 +77,20 @@ export default async function CountryToolPage({ params }: Props) {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-9 pb-10 space-y-8">
       <JsonLd data={[breadcrumb, webApp]} />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--ink-3)]">
-        <Link href={`/country/${cMeta.slug}`} className="inline-flex items-center gap-1 hover:text-[var(--primary)] transition">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--ink-3)] min-w-0">
+        <Link href={`/country/${cMeta.slug}`} className="inline-flex items-center gap-1 hover:text-[var(--primary)] transition whitespace-nowrap shrink-0">
           <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
           {cMeta.name}
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+        <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" />
         <span className="text-[var(--ink)] font-medium truncate">{tool.name}</span>
       </nav>
 
-      <header className="flex items-center gap-4">
-        <CountryFlag code={cMeta.code} className="w-10 h-7" />
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">{tool.name}</h1>
-          <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-0.5">{tool.description}</p>
+      <header className="flex items-start gap-3.5 sm:gap-4">
+        <CountryFlag code={cMeta.code} className="w-10 h-7 mt-1 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight leading-tight text-[var(--ink)]">{tool.name}</h1>
+          <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1 leading-relaxed">{tool.description}</p>
         </div>
       </header>
 

@@ -201,7 +201,7 @@ export function ToolSeoContent({ tool }: { tool: ToolDefinition }) {
           className="tool-card p-4 sm:p-5 flex items-center justify-between gap-4 group"
         >
           <div className="flex items-start gap-3 min-w-0">
-            <span className="w-9 h-9 rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] inline-flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 mt-0.5 rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] inline-flex items-center justify-center shrink-0">
               <BookOpen className="w-4 h-4" />
             </span>
             <div className="min-w-0">

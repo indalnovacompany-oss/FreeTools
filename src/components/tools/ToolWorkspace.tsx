@@ -67,28 +67,28 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 space-y-6 sm:space-y-8">
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--ink-3)] no-print">
-        <Link href="/" className="inline-flex items-center gap-1 hover:text-[var(--primary)] transition">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--ink-3)] min-w-0 no-print">
+        <Link href="/" className="inline-flex items-center gap-1 hover:text-[var(--primary)] transition whitespace-nowrap shrink-0">
           <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
           {t.homeBreadcrumb}
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
-        <Link href={getCategoryHref(tool.category)} className="hover:text-[var(--primary)] transition">
+        <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" />
+        <Link href={getCategoryHref(tool.category)} className="hover:text-[var(--primary)] transition whitespace-nowrap shrink-0">
           {cat.name}
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+        <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" />
         <span className="text-[var(--ink)] font-medium truncate">{getLocalizedToolName(tool, localeCode)}</span>
       </nav>
 
-      <header className="flex items-center gap-3.5 sm:gap-4 no-print">
+      <header className="flex items-start gap-3.5 sm:gap-4 no-print">
         <span
-          className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl inline-flex items-center justify-center shrink-0 border ${cat.accentBgClass} ${cat.accentTextClass} ${cat.accentBorderClass}`}
+          className={`w-11 h-11 sm:w-12 sm:h-12 mt-0.5 rounded-2xl inline-flex items-center justify-center shrink-0 border ${cat.accentBgClass} ${cat.accentTextClass} ${cat.accentBorderClass}`}
         >
           <ToolIcon name={tool.icon} className="w-5 h-5 sm:w-6 sm:h-6" />
         </span>
-        <div>
-          <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">{tool.h1}</h1>
-          <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-0.5">{tool.longDesc}</p>
+        <div className="min-w-0 flex-1">
+          <h1 className="text-xl sm:text-3xl font-bold tracking-tight leading-tight text-[var(--ink)]">{tool.h1}</h1>
+          <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1 leading-relaxed">{tool.longDesc}</p>
         </div>
       </header>
 
@@ -122,7 +122,7 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
                   >
                     <ToolIcon name={item.icon} className="w-4 h-4" />
                   </span>
-                  <span className="text-xs sm:text-sm font-medium text-[var(--ink)] leading-snug">{getLocalizedToolName(item, localeCode)}</span>
+                  <span className="text-xs sm:text-sm font-medium text-[var(--ink)] leading-snug min-w-0 break-words">{getLocalizedToolName(item, localeCode)}</span>
                 </Link>
               );
             })}

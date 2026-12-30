@@ -61,13 +61,13 @@ export default async function CountryHubPage({ params }: Props) {
         <span className="text-[var(--ink)] font-medium">{meta.name}</span>
       </nav>
 
-      <header className="flex items-center gap-4">
-        <CountryFlag code={meta.code} className="w-12 h-8" />
-        <div>
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--ink)]">
+      <header className="flex items-start gap-3.5 sm:gap-4">
+        <CountryFlag code={meta.code} className="w-11 h-7 sm:w-12 sm:h-8 mt-1 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-[var(--ink)]">
             {meta.name} Tools
           </h1>
-          <p className="text-sm text-[var(--ink-2)] mt-1">{meta.description}</p>
+          <p className="text-sm text-[var(--ink-2)] mt-1 leading-relaxed">{meta.description}</p>
         </div>
       </header>
 

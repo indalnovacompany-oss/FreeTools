@@ -47,10 +47,10 @@ export default function CountryDirectoryPage() {
           return (
             <Link key={c.slug} href={`/country/${c.slug}`} className="tool-card p-5 flex flex-col justify-between gap-4 group">
               <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <CountryFlag code={c.code} className="w-8 h-5" />
-                  <div>
-                    <h2 className="text-base font-bold text-[var(--ink)] group-hover:text-[var(--primary)] transition">
+                <div className="flex items-start gap-3 min-w-0">
+                  <CountryFlag code={c.code} className="w-8 h-5 mt-1 shrink-0" />
+                  <div className="min-w-0">
+                    <h2 className="text-base font-bold text-[var(--ink)] group-hover:text-[var(--primary)] transition leading-snug">
                       {c.name}
                     </h2>
                     <div className="text-[11px] font-mono text-[var(--ink-3)]">

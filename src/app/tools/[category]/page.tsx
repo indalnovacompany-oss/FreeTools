@@ -144,24 +144,24 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-8 space-y-8">
       <JsonLd data={[breadcrumbJsonLd, collectionJsonLd]} />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--ink-3)]">
-        <Link href="/" className="inline-flex items-center gap-1 hover:text-[var(--primary)] transition">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--ink-3)] min-w-0">
+        <Link href="/" className="inline-flex items-center gap-1 hover:text-[var(--primary)] transition whitespace-nowrap shrink-0">
           <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
           Home
         </Link>
-        <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
-        <span className="text-[var(--ink)] font-medium">{cat.name}</span>
+        <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180 shrink-0" />
+        <span className="text-[var(--ink)] font-medium truncate">{cat.name}</span>
       </nav>
 
-      <header className="flex items-center gap-4">
+      <header className="flex items-start gap-3.5 sm:gap-4">
         <span
-          className={`w-12 h-12 rounded-2xl inline-flex items-center justify-center shrink-0 border ${cat.accentBgClass} ${cat.accentTextClass} ${cat.accentBorderClass}`}
+          className={`w-11 h-11 sm:w-12 sm:h-12 mt-0.5 rounded-2xl inline-flex items-center justify-center shrink-0 border ${cat.accentBgClass} ${cat.accentTextClass} ${cat.accentBorderClass}`}
         >
-          <ToolIcon name={cat.icon} className="w-6 h-6" />
+          <ToolIcon name={cat.icon} className="w-5 h-5 sm:w-6 sm:h-6" />
         </span>
-        <div>
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--ink)]">{cat.name}</h1>
-          <p className="text-sm text-[var(--ink-2)] mt-1">{cat.metaDescription}</p>
+        <div className="min-w-0 flex-1">
+          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-[var(--ink)]">{cat.name}</h1>
+          <p className="text-sm text-[var(--ink-2)] mt-1 leading-relaxed">{cat.metaDescription}</p>
         </div>
       </header>
 

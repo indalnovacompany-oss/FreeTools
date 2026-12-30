@@ -50,8 +50,8 @@ export function CountryToolSeoContent({
           href={`/country/${country.slug}`}
           className="tool-card p-4 flex items-center justify-between gap-3 group"
         >
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="w-9 h-9 rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] inline-flex items-center justify-center shrink-0">
+          <div className="flex items-start gap-3 min-w-0">
+            <span className="w-9 h-9 mt-0.5 rounded-xl bg-[var(--primary-soft)] text-[var(--primary)] inline-flex items-center justify-center shrink-0">
               <Globe className="w-4 h-4" />
             </span>
             <div className="min-w-0">

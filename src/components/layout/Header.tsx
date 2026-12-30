@@ -58,10 +58,10 @@ export function Header() {
                       key={cat.id}
                       href={getCategoryHref(cat.id)}
                       onClick={() => setCatOpen(false)}
-                      className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[var(--surface-muted)] transition"
+                      className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[var(--surface-muted)] transition"
                     >
                       <span
-                        className={`w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 border ${cat.accentBgClass} ${cat.accentTextClass} ${cat.accentBorderClass}`}
+                        className={`w-8 h-8 mt-0.5 rounded-lg inline-flex items-center justify-center shrink-0 border ${cat.accentBgClass} ${cat.accentTextClass} ${cat.accentBorderClass}`}
                       >
                         <ToolIcon name={cat.icon} className="w-4 h-4" />
                       </span>

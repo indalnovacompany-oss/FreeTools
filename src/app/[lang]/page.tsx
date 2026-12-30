@@ -135,13 +135,13 @@ export default async function LocalizedHubPage({ params }: LangPageProps) {
             href={`/country/${countryMeta.slug}`}
             className="tool-card p-5 sm:p-6 flex items-center justify-between gap-4 group"
           >
-            <div className="flex items-center gap-4 min-w-0">
-              <CountryFlag code={countryMeta.code} className="w-10 h-7 shrink-0" />
+            <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0">
+              <CountryFlag code={countryMeta.code} className="w-10 h-7 mt-0.5 sm:mt-0 shrink-0" />
               <div className="min-w-0">
-                <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)] group-hover:text-[var(--primary)] transition">
+                <h2 className="text-base sm:text-lg font-semibold text-[var(--ink)] group-hover:text-[var(--primary)] transition leading-snug">
                   {meta.countryCta.label}
                 </h2>
-                <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-0.5">
+                <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-0.5 leading-relaxed">
                   {meta.countryCta.desc}
                 </p>
               </div>
