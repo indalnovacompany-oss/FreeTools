@@ -101,6 +101,15 @@ const CATEGORY_SEO_GUIDES: Record<
       { q: "Can developers validate large JSON payloads safely?", a: "Yes. JSON formatting, minifying, and syntax checks execute locally with zero remote API calls." },
     ],
   },
+  dev: {
+    overview:
+      "26 free, client-side developer, DevOps, security, and AI workflow utilities: LLM token & cost estimator, cURL to code converter, JSON to TypeScript/Zod/Go/Pydantic, Tailwind ↔ CSS, JSON Diff, JWT Decoder, XML/YAML/CSV converters, CSS Flexbox/Grid/Shadow/Gradient builders, SVG to JSX, WCAG Color Contrast, Meta/OG tags, Cron explainer, SQL formatter, Regex tester, Chmod calculator, Dockerfile/.gitignore templates, Unix timestamp, MD5/SHA hashes, Bcrypt, ULID/NanoID/API keys, and SSL PEM inspector.",
+    faqs: [
+      { q: "Do any of these developer tools send code or tokens to a server?", a: "No. Every parser, converter, hash, bcrypt check, and generator executes strictly inside your browser with zero backend uploads." },
+      { q: "Are there any paid APIs or usage limits?", a: "No. All 26 tools are completely free with no API key, no login, and no rate limits." },
+      { q: "Does the JWT Decoder verify signatures?", a: "No — it decodes header, payload claims, and expiration timestamps for inspection only; never paste live private keys into any web tool." },
+    ],
+  },
 };
 
 export default async function CategoryPage({ params }: CategoryPageProps) {

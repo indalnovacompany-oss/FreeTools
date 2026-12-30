@@ -25,7 +25,8 @@ export const CATEGORY_ALIASES: Record<CategoryId, string[]> = {
   money: ["money", "finance", "financial", "loan", "interest", "tax", "seller", "banking"],
   calc: ["calc", "calculator", "calculators", "student", "study", "daily", "math", "marks", "grade"],
   text: ["text", "string", "words", "writing", "font", "fonts", "bio"],
-  util: ["util", "utility", "utilities", "dev", "developer", "code", "timer"],
+  util: ["util", "utility", "utilities", "timer", "qr", "barcode"],
+  dev: ["dev", "developer", "ai", "llm", "api", "css", "sql", "jwt", "cron", "regex", "hash", "ssl", "docker", "security", "crypto"],
 };
 
 export const COUNTRY_ALIASES: Record<CountrySlug, string[]> = {

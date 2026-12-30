@@ -30,6 +30,10 @@ const BarcodeWidget = dynamic(() => import("./widgets/BarcodeWidget").then((m) =
 const TextToPdfWidget = dynamic(() => import("./widgets/TextToPdfWidget").then((m) => m.TextToPdfWidget), { loading: Skeleton });
 const CurrencyConverterWidget = dynamic(() => import("./widgets/CurrencyConverterWidget").then((m) => m.CurrencyConverterWidget), { loading: Skeleton });
 const AmazonShippingWidget = dynamic(() => import("./widgets/AmazonShippingWidget").then((m) => m.AmazonShippingWidget), { loading: Skeleton });
+const DevAiSuite = dynamic(() => import("./widgets/DevAiSuite").then((m) => m.DevAiSuite), { loading: Skeleton });
+const DevDataSuite = dynamic(() => import("./widgets/DevDataSuite").then((m) => m.DevDataSuite), { loading: Skeleton });
+const DevWebSuite = dynamic(() => import("./widgets/DevWebSuite").then((m) => m.DevWebSuite), { loading: Skeleton });
+const DevOpsSecSuite = dynamic(() => import("./widgets/DevOpsSecSuite").then((m) => m.DevOpsSecSuite), { loading: Skeleton });
 
 export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
   const { t, localeCode, recordRecentTool } = useApp();
@@ -60,6 +64,14 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
         return <CurrencyConverterWidget />;
       case "amazon":
         return <AmazonShippingWidget />;
+      case "dev-ai":
+        return <DevAiSuite toolId={tool.id} />;
+      case "dev-data":
+        return <DevDataSuite toolId={tool.id} />;
+      case "dev-web":
+        return <DevWebSuite toolId={tool.id} />;
+      case "dev-ops":
+        return <DevOpsSecSuite toolId={tool.id} />;
       default:
         return <UtilSuite toolId={tool.id} />;
     }

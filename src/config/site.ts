@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "",
   tagline: "Free browser tools. No login.",
   description:
-    "92 free online tools that run directly in your browser: PDF utilities, EMI & SIP calculators, student calculators, text tools, QR & barcode generators, dev helpers, and country-specific student tools across 9 countries.",
+    "118 free online tools that run directly in your browser: PDF utilities, EMI & SIP calculators, student calculators, text tools, QR & barcode generators, 26 modern dev & AI tools, and country-specific tools across 9 nations.",
   year: 2026,
   defaultLocale: "en",
   supportedSeoLocales: ["en", "hi", "es", "fr", "de", "ar", "pt", "ja"] as const,
@@ -24,6 +24,6 @@ export const DEFAULT_OG_IMAGE = {
   url: absoluteUrl("/og-image.png"),
   width: 1200,
   height: 630,
-  alt: `${SITE_CONFIG.name} — 92 free browser tools for everyday work`,
+  alt: `${SITE_CONFIG.name} — 118 free browser tools for everyday work`,
   type: "image/png",
 };

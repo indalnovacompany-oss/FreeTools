@@ -1,4 +1,4 @@
-export type CategoryId = "pdf" | "money" | "calc" | "text" | "util";
+export type CategoryId = "pdf" | "money" | "calc" | "text" | "util" | "dev";
 export type ToolStatus = "live";
 
 export interface ToolDefinition {
@@ -18,7 +18,21 @@ export interface ToolDefinition {
   icon: string;
   popular?: boolean;
   /** Which lazy widget module renders this tool */
-  suite: "pdf" | "money" | "calc" | "text" | "util" | "qr" | "barcode" | "text-to-pdf" | "currency" | "amazon";
+  suite:
+    | "pdf"
+    | "money"
+    | "calc"
+    | "text"
+    | "util"
+    | "qr"
+    | "barcode"
+    | "text-to-pdf"
+    | "currency"
+    | "amazon"
+    | "dev-ai"
+    | "dev-data"
+    | "dev-web"
+    | "dev-ops";
 }
 
 export interface CategoryMeta {
@@ -110,6 +124,20 @@ export const CATEGORIES: CategoryMeta[] = [
     accentBorderClass: "border-[#E6DCBA] dark:border-[#EBD17C]/30",
     dotClass: "bg-[#EBD17C]",
   },
+  {
+    id: "dev",
+    name: "Dev & AI Tools",
+    shortName: "Dev",
+    description: "LLM, cURL, TS/Zod, JWT, CSS, SQL & crypto",
+    seoTitle: "Free Developer & AI Tools — LLM Tokens, cURL, JWT, Cron, Regex & Hashing",
+    metaDescription: "26 free browser-only developer tools: LLM token & cost estimator, cURL to code, JSON to TS/Zod/Go/Pydantic, Tailwind converter, JWT decoder, SQL formatter, Regex tester, cron explainer, hash, bcrypt & SSL decoder.",
+    updatedAt: "2026-12-30",
+    icon: "Terminal",
+    accentBgClass: "bg-[#E8ECE6] dark:bg-[#364230]/45",
+    accentTextClass: "text-[#2F3B2A] dark:text-[#C5D1B8]",
+    accentBorderClass: "border-[#CFD7C9] dark:border-[#607157]/40",
+    dotClass: "bg-[#364230] dark:bg-[#E4BD62]",
+  },
 ];
 
 const t = (
@@ -121,7 +149,7 @@ const t = (
 });
 
 /**
- * 47 REAL, 100% BROWSER-SIDE WORKING CORE TOOLS (+ 45 country-specific tools in countryTools.ts = 92 total)
+ * 73 REAL, 100% BROWSER-SIDE WORKING CORE TOOLS (+ 45 country-specific tools in countryTools.ts = 118 total)
  * Zero image tools · Zero resume builder · Zero AI · Zero backend uploads
  */
 export const TOOLS: ToolDefinition[] = [
@@ -557,6 +585,242 @@ export const TOOLS: ToolDefinition[] = [
     seoKeywords: ["random number generator", "random number picker"],
     applicationCategory: "UtilitiesApplication", icon: "Dices",
   }),
+
+  // ── 6. DEV & AI TOOLS (26) ─────────────────────────────────────────────────
+  t({
+    id: "llm-token-cost", slug: "llm-token-cost-calculator", category: "dev", suite: "dev-ai",
+    name: "LLM Token & Cost Calc", h1: "LLM Token Counter & API Cost Calculator",
+    shortDesc: "OpenAI, Claude & Gemini est.", longDesc: "Estimate prompt token counts and API input/output costs using editable pricing per 1M tokens.",
+    metaDescription: "Estimate token counts and API costs for OpenAI, Claude, and Gemini prompts locally in your browser with editable per-1M-token pricing.",
+    seoTitle: "LLM Token Counter & API Cost Calculator Free",
+    seoKeywords: ["llm token counter", "openai token calculator", "claude gemini api cost calculator"],
+    applicationCategory: "DeveloperApplication", icon: "Cpu", popular: true,
+  }),
+  t({
+    id: "curl-to-code", slug: "curl-to-code-converter", category: "dev", suite: "dev-ai",
+    name: "cURL to Code", h1: "cURL to Python, JS Fetch, Axios, Go & PHP",
+    shortDesc: "Convert cURL to 5 langs", longDesc: "Paste any cURL command and convert it into JavaScript Fetch, Axios, Python requests, Go, or PHP code.",
+    metaDescription: "Convert cURL commands into clean JS Fetch, Axios, Python requests, Go net/http, and PHP code instantly in your browser.",
+    seoTitle: "cURL to Code Converter — Fetch, Axios, Python, Go & PHP",
+    seoKeywords: ["curl to fetch", "curl to python requests", "curl converter online free"],
+    applicationCategory: "DeveloperApplication", icon: "Terminal", popular: true,
+  }),
+  t({
+    id: "json-to-ts-zod", slug: "json-to-typescript-zod", category: "dev", suite: "dev-ai",
+    name: "JSON to TS & Zod", h1: "JSON to TypeScript Interface & Zod Schema",
+    shortDesc: "Generate TS types & Zod", longDesc: "Convert any JSON payload into clean TypeScript interfaces or runtime Zod validation schemas instantly.",
+    metaDescription: "Convert JSON to TypeScript interfaces and Zod schemas with email/URL inference locally in your browser.",
+    seoTitle: "JSON to TypeScript & Zod Schema Generator Free",
+    seoKeywords: ["json to typescript", "json to zod schema", "typescript interface generator"],
+    applicationCategory: "DeveloperApplication", icon: "FileCode2",
+  }),
+  t({
+    id: "json-to-go-pydantic", slug: "json-to-go-pydantic", category: "dev", suite: "dev-ai",
+    name: "JSON to Go & Pydantic", h1: "JSON to Go Struct & Python Pydantic Model",
+    shortDesc: "Go structs & BaseModels", longDesc: "Transform JSON payloads into typed Go structs with json tags or Python Pydantic BaseModel classes.",
+    metaDescription: "Convert JSON into Go structs with json tags or Python Pydantic BaseModel definitions directly in your browser.",
+    seoTitle: "JSON to Go Struct & Pydantic Model Converter Free",
+    seoKeywords: ["json to go struct", "json to pydantic model", "python baseModel generator"],
+    applicationCategory: "DeveloperApplication", icon: "Code2",
+  }),
+  t({
+    id: "tailwind-css-converter", slug: "tailwind-to-css-converter", category: "dev", suite: "dev-ai",
+    name: "Tailwind ↔ CSS", h1: "Tailwind CSS to Plain CSS Converter",
+    shortDesc: "Convert classes ↔ CSS", longDesc: "Convert common Tailwind utility classes into plain CSS rules or map basic CSS declarations back to Tailwind.",
+    metaDescription: "Convert Tailwind CSS utility classes to plain CSS declarations and reverse common CSS back to Tailwind classes in your browser.",
+    seoTitle: "Tailwind CSS to Plain CSS Converter Online Free",
+    seoKeywords: ["tailwind to css converter", "css to tailwind converter"],
+    applicationCategory: "DeveloperApplication", icon: "Palette",
+  }),
+  t({
+    id: "llm-prompt-formatter", slug: "llm-prompt-formatter", category: "dev", suite: "dev-ai",
+    name: "LLM Prompt Formatter", h1: "Markdown & XML Prompt Formatter for LLMs",
+    shortDesc: "Clean code prompts for AI", longDesc: "Wrap code files, roles, and tasks in clean Markdown or Claude-style XML tags with an estimated token count.",
+    metaDescription: "Format code files, roles, and instructions into clean Markdown or XML prompts for ChatGPT, Claude, and Gemini with token estimates.",
+    seoTitle: "LLM Prompt & Code Formatter — Markdown & XML Free",
+    seoKeywords: ["llm prompt formatter", "xml prompt template claude", "code to prompt formatter"],
+    applicationCategory: "DeveloperApplication", icon: "Sparkles",
+  }),
+  t({
+    id: "json-diff", slug: "json-diff-checker", category: "dev", suite: "dev-data",
+    name: "JSON Diff Checker", h1: "JSON Diff Checker — Compare Two JSONs",
+    shortDesc: "Added, removed & changed", longDesc: "Compare two JSON objects structurally and spot added, removed, and modified keys with exact paths.",
+    metaDescription: "Compare two JSON payloads side by side and highlight added, removed, and changed paths cleanly in your browser.",
+    seoTitle: "JSON Diff Checker Online Free — Compare JSON Files",
+    seoKeywords: ["json diff checker", "compare two json online", "json difference tool"],
+    applicationCategory: "DeveloperApplication", icon: "GitCompareArrows",
+  }),
+  t({
+    id: "jwt-decoder", slug: "jwt-decoder", category: "dev", suite: "dev-data",
+    name: "JWT Decoder", h1: "JWT Token Decoder & Inspector Online",
+    shortDesc: "Decode header & payload", longDesc: "Inspect JWT header, payload claims, and expiration timestamps locally with zero server upload.",
+    metaDescription: "Decode JSON Web Token (JWT) headers, payloads, and expiry times directly in your browser without sending tokens to any server.",
+    seoTitle: "JWT Decoder & Inspector Online Free — Client-Side",
+    seoKeywords: ["jwt decoder online", "json web token inspector", "decode jwt payload"],
+    applicationCategory: "DeveloperApplication", icon: "ShieldCheck",
+  }),
+  t({
+    id: "xml-yaml-to-json", slug: "xml-yaml-to-json", category: "dev", suite: "dev-data",
+    name: "XML / YAML to JSON", h1: "XML & YAML to JSON Converter",
+    shortDesc: "XML ↔ JSON ↔ YAML", longDesc: "Convert XML to JSON using your browser's DOMParser, or convert between YAML and JSON cleanly.",
+    metaDescription: "Convert XML to JSON, YAML to JSON, and JSON to YAML directly inside your browser with no file upload.",
+    seoTitle: "XML & YAML to JSON Converter Online Free",
+    seoKeywords: ["xml to json converter", "yaml to json", "json to yaml online"],
+    applicationCategory: "DeveloperApplication", icon: "FileJson",
+  }),
+  t({
+    id: "csv-to-json-sql", slug: "csv-to-json-sql", category: "dev", suite: "dev-data",
+    name: "CSV to JSON & SQL", h1: "CSV to JSON & SQL INSERT Generator",
+    shortDesc: "Convert CSV rows fast", longDesc: "Parse CSV rows into a formatted JSON array or ready-to-run SQL INSERT statements directly in your browser.",
+    metaDescription: "Convert CSV spreadsheets into JSON arrays or SQL INSERT INTO queries locally in your browser with zero uploads.",
+    seoTitle: "CSV to JSON & SQL Insert Converter Online Free",
+    seoKeywords: ["csv to json converter", "csv to sql insert generator"],
+    applicationCategory: "DeveloperApplication", icon: "Table2",
+  }),
+  t({
+    id: "css-flex-grid-gen", slug: "css-flexbox-grid-generator", category: "dev", suite: "dev-web",
+    name: "Flexbox & Grid Gen", h1: "CSS Flexbox & Grid Visual Generator",
+    shortDesc: "Interactive layout CSS", longDesc: "Visually configure CSS Flexbox or Grid columns, alignment, and gap, then copy the clean CSS snippet.",
+    metaDescription: "Build CSS Flexbox and CSS Grid layouts visually with live preview and one-click CSS copy right in your browser.",
+    seoTitle: "CSS Flexbox & Grid Generator Online Free",
+    seoKeywords: ["css flexbox generator", "css grid generator visual"],
+    applicationCategory: "DeveloperApplication", icon: "LayoutGrid",
+  }),
+  t({
+    id: "css-shadow-gradient-gen", slug: "css-box-shadow-gradient-generator", category: "dev", suite: "dev-web",
+    name: "Shadow & Gradient Gen", h1: "CSS Box Shadow & Gradient Generator",
+    shortDesc: "Live CSS visual builder", longDesc: "Tweak box-shadow offset, blur, and opacity or design two-color linear gradients with instant CSS copy.",
+    metaDescription: "Generate smooth CSS box shadows and linear gradients with live sliders, color pickers, and one-click CSS copy.",
+    seoTitle: "CSS Box Shadow & Gradient Generator Online Free",
+    seoKeywords: ["css box shadow generator", "css gradient generator"],
+    applicationCategory: "DeveloperApplication", icon: "Layers",
+  }),
+  t({
+    id: "svg-to-jsx", slug: "svg-optimizer-to-jsx", category: "dev", suite: "dev-web",
+    name: "SVG Optimizer & JSX", h1: "SVG Optimizer & React JSX Converter",
+    shortDesc: "Minify SVG & React code", longDesc: "Strip SVG comments and metadata, view bytes saved, and convert attributes into clean React TSX/JSX.",
+    metaDescription: "Optimize raw SVG markup and convert SVG icons into React JSX components with camelCase attributes in your browser.",
+    seoTitle: "SVG Optimizer & SVG to JSX Converter Online Free",
+    seoKeywords: ["svg to jsx converter", "svg optimizer online", "svg to react component"],
+    applicationCategory: "DeveloperApplication", icon: "Shapes",
+  }),
+  t({
+    id: "color-contrast-checker", slug: "color-converter-contrast-checker", category: "dev", suite: "dev-web",
+    name: "Color & Contrast Check", h1: "Color Converter (HEX/RGB/HSL/OKLCH) & Contrast",
+    shortDesc: "WCAG AA/AAA checker", longDesc: "Convert HEX colors into RGB, HSL, and OKLCH while verifying WCAG 2.1 contrast ratios for accessibility.",
+    metaDescription: "Convert HEX to RGB, HSL, and OKLCH and check WCAG 2.1 AA/AAA color contrast ratios live in your browser.",
+    seoTitle: "HEX RGB HSL OKLCH Color Converter & WCAG Contrast Checker",
+    seoKeywords: ["color contrast checker wcag", "hex to oklch converter", "hex to rgb hsl"],
+    applicationCategory: "DeveloperApplication", icon: "Contrast",
+  }),
+  t({
+    id: "meta-og-generator", slug: "meta-tags-og-generator", category: "dev", suite: "dev-web",
+    name: "Meta & OG Tag Gen", h1: "Meta Tags & Open Graph Preview Generator",
+    shortDesc: "SERP preview & HTML", longDesc: "Preview how your title and description appear in search results and copy ready-to-paste Open Graph & Twitter tags.",
+    metaDescription: "Generate SEO meta tags, Open Graph (OG) tags, and Twitter Card markup with a live Google search snippet preview.",
+    seoTitle: "Meta Tags & Open Graph Generator Free — Live Preview",
+    seoKeywords: ["meta tags generator", "open graph tag generator", "og preview generator"],
+    applicationCategory: "DeveloperApplication", icon: "Globe",
+  }),
+  t({
+    id: "html-entity-encoder", slug: "html-entity-encoder-decoder", category: "dev", suite: "dev-web",
+    name: "HTML Entity Tool", h1: "HTML Entity Encoder & Decoder Online",
+    shortDesc: "Escape & unescape HTML", longDesc: "Safely escape HTML characters like <, >, &, and quotes into entities or decode HTML entities back to text.",
+    metaDescription: "Encode and decode HTML entities (&lt;, &gt;, &amp;, &quot;) safely inside your browser.",
+    seoTitle: "HTML Entity Encoder & Decoder Online Free",
+    seoKeywords: ["html entity encoder", "html escape unescape online"],
+    applicationCategory: "DeveloperApplication", icon: "Code2",
+  }),
+  t({
+    id: "cron-explainer", slug: "cron-expression-generator", category: "dev", suite: "dev-ops",
+    name: "Cron Explainer", h1: "Cron Expression Generator & Explainer",
+    shortDesc: "Presets & plain English", longDesc: "Pick common cron presets or inspect any 5-field cron schedule translated into clear human-readable text.",
+    metaDescription: "Build and explain 5-field cron expressions in plain English with quick presets for daily, weekday, and interval jobs.",
+    seoTitle: "Cron Expression Generator & Explainer Online Free",
+    seoKeywords: ["cron expression generator", "cron explainer online"],
+    applicationCategory: "DeveloperApplication", icon: "CalendarClock",
+  }),
+  t({
+    id: "sql-formatter", slug: "sql-formatter", category: "dev", suite: "dev-ops",
+    name: "SQL Formatter", h1: "SQL Formatter & Beautifier (MySQL / Postgres)",
+    shortDesc: "Format & minify SQL", longDesc: "Turn messy single-line SQL queries into clean uppercase, indented SELECT/JOIN/WHERE blocks or minify them.",
+    metaDescription: "Format, beautify, and minify SQL queries for MySQL and PostgreSQL right inside your browser.",
+    seoTitle: "SQL Formatter & Beautifier Online Free",
+    seoKeywords: ["sql formatter online", "sql beautifier free", "mysql postgres formatter"],
+    applicationCategory: "DeveloperApplication", icon: "Database",
+  }),
+  t({
+    id: "regex-tester", slug: "regex-tester", category: "dev", suite: "dev-ops",
+    name: "Regex Tester", h1: "Regular Expression (Regex) Tester Online",
+    shortDesc: "Live match check & flags", longDesc: "Test JavaScript regular expressions with flags (g, i, m, s, u) and view matched substrings instantly.",
+    metaDescription: "Test and debug JavaScript regular expressions live with flags and instant match lists directly in your browser.",
+    seoTitle: "Regex Tester Online Free — Live Pattern Debugger",
+    seoKeywords: ["regex tester online", "regular expression debugger"],
+    applicationCategory: "DeveloperApplication", icon: "Regex",
+  }),
+  t({
+    id: "chmod-calculator", slug: "chmod-permissions-calculator", category: "dev", suite: "dev-ops",
+    name: "Chmod Calculator", h1: "Linux Chmod Permissions Calculator",
+    shortDesc: "755, 644 & rwx matrix", longDesc: "Toggle Owner, Group, and Others read/write/execute bits to get octal permissions, symbolic strings, and chmod commands.",
+    metaDescription: "Interactive Linux chmod calculator converting checkboxes to octal (755, 644), symbolic (rwxr-xr-x), and ready chmod commands.",
+    seoTitle: "Chmod Permissions Calculator — Linux 755 & 644 Free",
+    seoKeywords: ["chmod calculator", "linux file permissions 755 644"],
+    applicationCategory: "DeveloperApplication", icon: "Lock",
+  }),
+  t({
+    id: "docker-gitignore-gen", slug: "dockerfile-gitignore-generator", category: "dev", suite: "dev-ops",
+    name: "Dockerfile & .gitignore", h1: "Dockerfile & .gitignore Template Generator",
+    shortDesc: "Next.js, Python, Go, Rust", longDesc: "Pick your stack (Next.js, Python, Go, Rust, Vite) to generate clean production Dockerfile and .gitignore templates.",
+    metaDescription: "Generate clean Dockerfile and .gitignore templates for Next.js, Python/FastAPI, Go, Rust, and Vite apps instantly.",
+    seoTitle: "Dockerfile & .gitignore Generator Online Free",
+    seoKeywords: ["dockerfile generator", "gitignore generator", "nextjs dockerfile template"],
+    applicationCategory: "DeveloperApplication", icon: "Container",
+  }),
+  t({
+    id: "unix-timestamp", slug: "unix-timestamp-converter", category: "dev", suite: "dev-ops",
+    name: "Unix Timestamp", h1: "Unix Timestamp to Date & Time Converter",
+    shortDesc: "Epoch ↔ ISO / Local time", longDesc: "Watch the live current Unix epoch and convert seconds or milliseconds into ISO 8601 UTC and local time.",
+    metaDescription: "Convert Unix timestamps (seconds or milliseconds) to UTC ISO 8601 and local dates with a live current epoch clock.",
+    seoTitle: "Unix Timestamp Converter — Epoch to Date Free",
+    seoKeywords: ["unix timestamp converter", "epoch time to date"],
+    applicationCategory: "DeveloperApplication", icon: "Clock",
+  }),
+  t({
+    id: "hash-generator", slug: "hash-generator", category: "dev", suite: "dev-ops",
+    name: "Hash Generator", h1: "Hash Generator (MD5, SHA-1, SHA-256, SHA-512)",
+    shortDesc: "Browser Web Crypto hashes", longDesc: "Compute MD5, SHA-1, SHA-256, SHA-384, and SHA-512 digests simultaneously inside your browser.",
+    metaDescription: "Generate MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes locally in your browser using Web Crypto with zero server upload.",
+    seoTitle: "Hash Generator Online Free — MD5, SHA-1, SHA-256 & SHA-512",
+    seoKeywords: ["sha256 hash generator", "md5 hash online", "sha512 generator"],
+    applicationCategory: "DeveloperApplication", icon: "Fingerprint",
+  }),
+  t({
+    id: "bcrypt-tool", slug: "bcrypt-hash-generator-verifier", category: "dev", suite: "dev-ops",
+    name: "Bcrypt Hash & Verify", h1: "Bcrypt Password Hash Generator & Verifier",
+    shortDesc: "Generate & check bcrypt", longDesc: "Create salted bcrypt hashes (cost rounds 6–12) and verify passwords against hashes locally with bcryptjs.",
+    metaDescription: "Generate and verify salted bcrypt password hashes (6 to 12 cost rounds) completely client-side inside your browser.",
+    seoTitle: "Bcrypt Hash Generator & Verifier Online Free",
+    seoKeywords: ["bcrypt generator online", "bcrypt hash verifier"],
+    applicationCategory: "DeveloperApplication", icon: "KeyRound",
+  }),
+  t({
+    id: "ulid-nanoid-api-key", slug: "ulid-nanoid-api-key-generator", category: "dev", suite: "dev-ops",
+    name: "ULID / NanoID / API Key", h1: "ULID, NanoID & Secure API Key Generator",
+    shortDesc: "Bulk random IDs & keys", longDesc: "Generate sortable ULIDs, URL-safe NanoIDs, and prefixed hex API keys using Web Crypto inside your browser.",
+    metaDescription: "Bulk generate Crockford Base32 ULIDs, NanoIDs, and prefixed random API keys using browser Web Crypto.",
+    seoTitle: "ULID, NanoID & API Key Generator Online Free",
+    seoKeywords: ["ulid generator", "nanoid generator", "random api key generator"],
+    applicationCategory: "DeveloperApplication", icon: "KeyRound",
+  }),
+  t({
+    id: "ssl-decoder", slug: "ssl-certificate-decoder", category: "dev", suite: "dev-ops",
+    name: "SSL Cert Decoder", h1: "SSL / X.509 PEM Certificate Decoder",
+    shortDesc: "Inspect public PEM certs", longDesc: "Paste a public PEM certificate to inspect Common Name, Organization, approximate validity dates, and hostnames locally.",
+    metaDescription: "Decode public X.509 PEM SSL certificate metadata locally in your browser without uploading keys or certs.",
+    seoTitle: "SSL Certificate Decoder Online Free — PEM Inspector",
+    seoKeywords: ["ssl certificate decoder", "pem certificate viewer online"],
+    applicationCategory: "DeveloperApplication", icon: "ShieldCheck",
+  }),
 ];
 
 export function getCategoryById(id: CategoryId): CategoryMeta {
@@ -589,7 +853,7 @@ export function getRelatedTools(tool: ToolDefinition, limit = 4): ToolDefinition
 
 export const FAQS = [
   { q: "Are all tools free with no login?", a: "Yes. Every tool on iLove Free Tool is free with no account and no watermark." },
-  { q: "Do my PDFs or text get uploaded?", a: "No. All 92 tools process your files and inputs directly inside your browser — nothing is uploaded to a server." },
+  { q: "Do my PDFs or text get uploaded?", a: "No. All 118 tools process your files and inputs directly inside your browser — nothing is uploaded to a server." },
   { q: "Can I use it on mobile?", a: "Yes. Every page is mobile-first and works cleanly on phones, tablets, and desktops." },
   { q: "Can I change currency and language?", a: "Yes. Click the flag button at the top to switch countries, currencies, and languages." },
 ];

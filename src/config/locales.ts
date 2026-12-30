@@ -39,7 +39,7 @@ export const LOCALES: LocaleMeta[] = [
   { code: "ja-JP", country: "Japan", countryCode: "JP", flag: "JP", language: "日本語", nativeName: "日本語", dir: "ltr", currency: "¥", currencyCode: "JPY", defaultLoanAmount: 30000000, numberLocale: "ja-JP" },
 ];
 
-export type CatKey = "pdf" | "money" | "calc" | "text" | "util";
+export type CatKey = "pdf" | "money" | "calc" | "text" | "util" | "dev";
 
 export interface FaqEntry {
   q: string;
@@ -98,7 +98,7 @@ export interface UIStrings {
 
 const EN_FAQS: FaqEntry[] = [
   { q: "Are all tools free with no login?", a: "Yes. Every tool on iLove Free Tool is free with no account and no watermark." },
-  { q: "Do my PDFs or text get uploaded?", a: "No. All 92 tools process your files and inputs directly inside your browser — nothing is uploaded to a server." },
+  { q: "Do my PDFs or text get uploaded?", a: "No. All 118 tools process your files and inputs directly inside your browser — nothing is uploaded to a server." },
   { q: "Can I use it on mobile?", a: "Yes. Every page is mobile-first and works cleanly on phones, tablets, and desktops." },
   { q: "Can I change currency and language?", a: "Yes. Click the flag button at the top to switch countries, currencies, and languages." },
 ];
@@ -156,6 +156,7 @@ const EN_BASE: UIStrings = {
     calc: "Calculators",
     text: "Text",
     util: "Utilities",
+    dev: "Dev & AI",
   },
 };
 
@@ -186,7 +187,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     faqTitle: "सवाल-जवाब",
     faqs: [
       { q: "क्या सभी टूल्स फ्री और बिना लॉगिन हैं?", a: "हाँ। हर टूल बिल्कुल फ्री है, बिना अकाउंट और बिना वॉटरमार्क।" },
-      { q: "क्या मेरी PDF या टेक्स्ट अपलोड होते हैं?", a: "नहीं। सभी 92 टूल्स सीधे आपके ब्राउज़र में चलते हैं — कुछ भी सर्वर पर अपलोड नहीं होता।" },
+      { q: "क्या मेरी PDF या टेक्स्ट अपलोड होते हैं?", a: "नहीं। सभी 118 टूल्स सीधे आपके ब्राउज़र में चलते हैं — कुछ भी सर्वर पर अपलोड नहीं होता।" },
       { q: "क्या यह मोबाइल पर चलता है?", a: "हाँ। यह वेबसाइट फोन, टैबलेट और डेस्कटॉप सभी पर तेज़ चलती है।" },
       { q: "क्या मैं मुद्रा और भाषा बदल सकता हूँ?", a: "हाँ। ऊपर फ्लैग बटन पर क्लिक करके देश, मुद्रा और भाषा बदल सकते हैं।" },
     ],
@@ -215,7 +216,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     footerTagline: "फ्री और सुरक्षित ऑनलाइन टूल्स। बिना लॉगिन।",
     regionTitle: "देश और भाषा",
     searchCountryPlaceholder: "देश खोजें...",
-    catNames: { pdf: "PDF", money: "मनी", calc: "कैलकुलेटर", text: "टेक्स्ट", util: "यूटिलिटी" },
+    catNames: { pdf: "PDF", money: "मनी", calc: "कैलकुलेटर", text: "टेक्स्ट", util: "यूटिलिटी", dev: "डेव और AI" },
   },
   "en-HI": {
     ...EN_BASE,
@@ -229,7 +230,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     recentTitle: "Recent tools",
     faqs: [
       { q: "Kya saare tools free aur no-login hain?", a: "Haan. Har tool bilkul free hai, bina account aur bina watermark." },
-      { q: "Kya meri files server par upload hoti hain?", a: "Nahi. Saare 92 tools aapke browser mein hi chalte hain — koi upload nahi hota." },
+      { q: "Kya meri files server par upload hoti hain?", a: "Nahi. Saare 118 tools aapke browser mein hi chalte hain — koi upload nahi hota." },
       { q: "Kya ye mobile par smoothly chalega?", a: "Haan. Mobile, tablet aur desktop sabke liye fast aur clean design hai." },
       { q: "Currency aur language kaise change karein?", a: "Upar flag button par click karke country, currency aur language choose karein." },
     ],
@@ -257,7 +258,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     faqTitle: "Preguntas frecuentes",
     faqs: [
       { q: "¿Todas las herramientas son gratis y sin registro?", a: "Sí. Todas son gratuitas, sin cuenta y sin marca de agua." },
-      { q: "¿Se suben mis archivos a un servidor?", a: "No. Las 92 herramientas procesan tus archivos en tu navegador." },
+      { q: "¿Se suben mis archivos a un servidor?", a: "No. Las 118 herramientas procesan tus archivos en tu navegador." },
       { q: "¿Funciona en móvil?", a: "Sí. Está diseñada para teléfonos, tablets y ordenadores." },
       { q: "¿Puedo cambiar idioma y moneda?", a: "Sí. Pulsa la bandera arriba para cambiar de país, moneda e idioma." },
     ],
@@ -283,7 +284,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     footerTagline: "Herramientas privadas en tu navegador. Sin registro.",
     regionTitle: "País e idioma",
     searchCountryPlaceholder: "Buscar país...",
-    catNames: { pdf: "PDF", money: "Finanzas", calc: "Cálculo", text: "Texto", util: "Utilidades" },
+    catNames: { pdf: "PDF", money: "Finanzas", calc: "Cálculo", text: "Texto", util: "Utilidades", dev: "Dev e IA" },
   },
   "fr-FR": {
     ...EN_BASE,
@@ -307,7 +308,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     faqTitle: "Questions fréquentes",
     faqs: [
       { q: "Tous les outils sont-ils gratuits sans compte ?", a: "Oui, sans inscription et sans filigrane." },
-      { q: "Mes fichiers sont-ils envoyés sur un serveur ?", a: "Non. Les 92 outils fonctionnent localement dans votre navigateur." },
+      { q: "Mes fichiers sont-ils envoyés sur un serveur ?", a: "Non. Les 118 outils fonctionnent localement dans votre navigateur." },
       { q: "Fonctionne-t-il sur mobile ?", a: "Oui, sur téléphones, tablettes et ordinateurs." },
       { q: "Puis-je changer de devise et de langue ?", a: "Oui, via le bouton drapeau en haut." },
     ],
@@ -332,7 +333,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     footerTagline: "Outils privés dans le navigateur. Sans compte.",
     regionTitle: "Pays et langue",
     searchCountryPlaceholder: "Rechercher un pays...",
-    catNames: { pdf: "PDF", money: "Finance", calc: "Calculs", text: "Texte", util: "Utiles" },
+    catNames: { pdf: "PDF", money: "Finance", calc: "Calculs", text: "Texte", util: "Utiles", dev: "Dev & IA" },
   },
   "de-DE": {
     ...EN_BASE,
@@ -356,7 +357,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     faqTitle: "FAQ",
     faqs: [
       { q: "Sind alle Tools kostenlos und ohne Login?", a: "Ja, komplett kostenlos, ohne Konto und ohne Wasserzeichen." },
-      { q: "Werden meine Dateien hochgeladen?", a: "Nein. Alle 92 Tools laufen direkt lokal in deinem Browser." },
+      { q: "Werden meine Dateien hochgeladen?", a: "Nein. Alle 118 Tools laufen direkt lokal in deinem Browser." },
       { q: "Funktioniert es auf dem Handy?", a: "Ja, optimiert für Smartphone, Tablet und Desktop." },
       { q: "Kann ich Währung und Sprache wechseln?", a: "Ja, über die Flagge oben rechts." },
     ],
@@ -379,7 +380,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     footerTagline: "Private Browser-Tools ohne Login.",
     regionTitle: "Land & Sprache",
     searchCountryPlaceholder: "Land suchen...",
-    catNames: { pdf: "PDF", money: "Finanzen", calc: "Rechner", text: "Text", util: "Tools" },
+    catNames: { pdf: "PDF", money: "Finanzen", calc: "Rechner", text: "Text", util: "Tools", dev: "Dev & KI" },
   },
   "ar-AE": {
     ...EN_BASE,
@@ -404,7 +405,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     faqTitle: "الأسئلة الشائعة",
     faqs: [
       { q: "هل جميع الأدوات مجانية بدون تسجيل؟", a: "نعم. كل أداة مجانية تماماً بدون حساب وبدون علامة مائية." },
-      { q: "هل يتم رفع ملفاتي إلى خادم؟", a: "لا. جميع الأدوات الـ 92 تعمل مباشرة داخل متصفحك." },
+      { q: "هل يتم رفع ملفاتي إلى خادم؟", a: "لا. جميع الأدوات الـ 118 تعمل مباشرة داخل متصفحك." },
       { q: "هل يعمل على الهاتف؟", a: "نعم، مصمم للجوال والأجهزة اللوحية والكمبيوتر." },
       { q: "هل يمكن تغيير العملة واللغة؟", a: "نعم، اضغط على زر العلم بالأعلى لتغيير الدولة والعملة واللغة." },
     ],
@@ -431,7 +432,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     footerTagline: "أدوات مجانية تعمل مباشرة في متصفحك.",
     regionTitle: "الدولة واللغة",
     searchCountryPlaceholder: "ابحث عن دولة...",
-    catNames: { pdf: "PDF", money: "المال", calc: "حاسبات", text: "نصوص", util: "أدوات" },
+    catNames: { pdf: "PDF", money: "المال", calc: "حاسبات", text: "نصوص", util: "أدوات", dev: "المطورين" },
   },
   "pt-BR": {
     ...EN_BASE,
@@ -455,7 +456,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     faqTitle: "Perguntas frequentes",
     faqs: [
       { q: "Todas as ferramentas são grátis sem login?", a: "Sim. Sem cadastro e sem marca d'água." },
-      { q: "Meus arquivos são enviados para algum servidor?", a: "Não. Todas as 92 ferramentas rodam localmente no seu navegador." },
+      { q: "Meus arquivos são enviados para algum servidor?", a: "Não. Todas as 118 ferramentas rodam localmente no seu navegador." },
       { q: "Funciona no celular?", a: "Sim, em celulares, tablets e computadores." },
       { q: "Posso mudar idioma e moeda?", a: "Sim, clique na bandeira no topo." },
     ],
@@ -479,7 +480,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     footerTagline: "Ferramentas privadas no navegador. Sem login.",
     regionTitle: "País e idioma",
     searchCountryPlaceholder: "Buscar país...",
-    catNames: { pdf: "PDF", money: "Finanças", calc: "Cálculo", text: "Texto", util: "Úteis" },
+    catNames: { pdf: "PDF", money: "Finanças", calc: "Cálculo", text: "Texto", util: "Úteis", dev: "Dev e IA" },
   },
   "ja-JP": {
     ...EN_BASE,
@@ -503,7 +504,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     faqTitle: "よくある質問",
     faqs: [
       { q: "すべてのツールが無料・ログイン不要ですか？", a: "はい。登録不要・透かしなしで使えます。" },
-      { q: "ファイルや文章は送信されますか？", a: "いいえ。92個すべてのツールがブラウザ内で完結します。" },
+      { q: "ファイルや文章は送信されますか？", a: "いいえ。118個すべてのツールがブラウザ内で完結します。" },
       { q: "スマホでも使えますか？", a: "はい。スマホ・タブレット・PCに対応しています。" },
       { q: "通貨と言語を変更できますか？", a: "はい。右上の国旗ボタンから変更できます。" },
     ],
@@ -527,7 +528,7 @@ export const TRANSLATIONS: Record<LocaleCode, UIStrings> = {
     footerTagline: "ログイン不要の無料ブラウザツール。",
     regionTitle: "国と言語",
     searchCountryPlaceholder: "国を検索...",
-    catNames: { pdf: "PDF", money: "お金", calc: "計算", text: "文章", util: "便利" },
+    catNames: { pdf: "PDF", money: "お金", calc: "計算", text: "文章", util: "便利", dev: "開発・AI" },
   },
 };
 

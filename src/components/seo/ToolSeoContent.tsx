@@ -114,6 +114,26 @@ const CATEGORY_GUIDE: Record<
       "Background browser tabs may slightly throttle JavaScript timers; keep the tab visible for strict exam timing.",
     ],
   },
+  dev: {
+    blogSlug: "qr-codes-for-upi-wifi-and-barcodes-complete-guide",
+    benefits: [
+      "100% browser-side execution using native Web Crypto, DOMParser, and pure JavaScript — API payloads, JWTs, code snippets, and hashes never leave your device.",
+      "Zero paid APIs, zero sign-ups, and instant copy-ready output tailored for modern frontend, backend, DevOps, and AI workflows.",
+      "Works smoothly across desktop monitors and mobile devices for quick debugging anywhere.",
+    ],
+    tips: "Never paste live production private keys or active secret credentials into any third-party browser tool. Treat LLM token counts and pricing figures as approximate estimates and verify official rates on your provider's pricing page. For JWT inspection, remember decoding reads claims without verifying cryptographic signatures.",
+    defaultSteps: (name) => [
+      `Paste or configure your input payload inside the ${name} workspace above.`,
+      "Pick your target language, output format, flags, or mode options.",
+      "Inspect the live converted result, diff, match list, or calculated metric immediately.",
+      "Click Copy to move clean code or output directly into your editor or terminal.",
+    ],
+    defaultLimits: [
+      "Runs strictly locally in your browser with zero server calls or paid external APIs.",
+      "Large payloads depend on your browser tab memory.",
+      "Always verify generated security hashes, configs, and schemas before deploying to production.",
+    ],
+  },
 };
 
 export function ToolSeoContent({ tool }: { tool: ToolDefinition }) {
