@@ -192,8 +192,8 @@ export const TOOLS: ToolDefinition[] = [
   t({
     id: "text-to-pdf", slug: "text-to-pdf", category: "pdf", suite: "text-to-pdf",
     name: "Text to PDF", h1: "Text to PDF Converter Online Free",
-    shortDesc: "Write & save as PDF", longDesc: "Type or paste plain text, pick Sans, Serif, or Mono, and save a clean PDF via print.",
-    metaDescription: "Convert typed or pasted plain text into a clean PDF directly from your browser with Sans, Serif, or Mono fonts and no watermark.",
+    shortDesc: "Rich text & save as PDF", longDesc: "Write with Headings (H1–H3), Bold, Italic, Underline, sizes, colors, lists & alignment, then save as PDF.",
+    metaDescription: "Create clean PDFs with rich text formatting — Bold, Italic, Underline, Headings (H1–H3), font sizes, colors, lists, alignment, and custom margins.",
     seoTitle: "Text to PDF Converter Online Free",
     seoKeywords: ["text to pdf", "notes to pdf free"],
     applicationCategory: "UtilitiesApplication", icon: "FileText",

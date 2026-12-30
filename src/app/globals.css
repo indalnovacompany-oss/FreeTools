@@ -165,10 +165,16 @@
     color: #000000 !important;
   }
   .print-area {
+    background: #FFFFFF !important;
+    color: #111111 !important;
     border: none !important;
     box-shadow: none !important;
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
+  }
+  .print-area input,
+  .print-area [contenteditable] {
+    color: #111111 !important;
   }
 }
