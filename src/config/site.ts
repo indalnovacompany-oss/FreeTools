@@ -1,4 +1,4 @@
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ilovefreetool.com";
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ilovefreetool.in";
 const normalizedUrl = rawUrl.replace(/\/+$/, "");
 
 export const SITE_CONFIG = {
@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   shortName: "iLove Free Tool",
   domain: normalizedUrl.replace(/^https?:\/\//, ""),
   url: normalizedUrl,
-  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@ilovefreetool.com",
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@ilovefreetool.in",
   adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "",
   tagline: "Free browser tools. No login.",
   description:

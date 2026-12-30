@@ -6,7 +6,7 @@ import { Download, Upload } from "lucide-react";
 
 export function QrWidget() {
   const [tab, setTab] = useState<"url" | "upi" | "wifi">("url");
-  const [text, setText] = useState("https://ilovefreetool.com");
+  const [text, setText] = useState("https://ilovefreetool.in");
   const [color, setColor] = useState("#364230");
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -19,7 +19,7 @@ export function QrWidget() {
         ? `upi://pay?pa=${text}&pn=iLoveFreeTool`
         : tab === "wifi" && !text.startsWith("WIFI:")
         ? `WIFI:T:WPA;S:${text};P:password123;;`
-        : text || "https://ilovefreetool.com";
+        : text || "https://ilovefreetool.in";
 
     QRCode.toCanvas(
       canvas,
@@ -69,7 +69,7 @@ export function QrWidget() {
                 setTab(mode);
                 setText(
                   mode === "url"
-                    ? "https://ilovefreetool.com"
+                    ? "https://ilovefreetool.in"
                     : mode === "upi"
                     ? "name@upi"
                     : "MyHomeWiFi"

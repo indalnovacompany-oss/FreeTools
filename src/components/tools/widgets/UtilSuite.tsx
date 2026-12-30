@@ -45,7 +45,7 @@ export function UtilSuite({ toolId }: { toolId: string }) {
 
   // JSON / Base64 / URL
   const [textIn, setTextIn] = useState(
-    toolId === "json-formatter" ? '{"name":"iLove Free Tool","free":true,"tools":45}' : "https://ilovefreetool.com/?q=hello world"
+    toolId === "json-formatter" ? '{"name":"iLove Free Tool","free":true,"tools":45}' : "https://ilovefreetool.in/?q=hello world"
   );
   const [textOut, setTextOut] = useState("");
   const [err, setErr] = useState("");
