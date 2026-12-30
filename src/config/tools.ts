@@ -559,6 +559,53 @@ export const TOOLS: ToolDefinition[] = [
   }),
 ];
 
+const CATEGORY_ALIASES: Record<CategoryId, string[]> = {
+  pdf: ["pdf", "pdfs", "document", "documents", "doc", "docs"],
+  money: ["money", "finance", "financial", "loan", "interest", "tax"],
+  calc: ["calc", "calculator", "calculators", "student", "study", "daily", "math"],
+  text: ["text", "string", "words", "writing", "font"],
+  util: ["util", "utility", "utilities", "dev", "developer"],
+};
+
+export function matchCategories(
+  rawQuery: string,
+  localizedNames?: Partial<Record<CategoryId, string>>
+): CategoryMeta[] {
+  const q = rawQuery.trim().toLowerCase();
+  if (q.length < 2) return [];
+  const exact: CategoryMeta[] = [];
+  const partial: CategoryMeta[] = [];
+
+  for (const cat of CATEGORIES) {
+    const local = (localizedNames?.[cat.id] || "").toLowerCase();
+    const aliases = CATEGORY_ALIASES[cat.id] || [];
+    const isExact =
+      cat.id === q ||
+      cat.shortName.toLowerCase() === q ||
+      cat.name.toLowerCase() === q ||
+      (local !== "" && local === q) ||
+      aliases.includes(q);
+
+    if (isExact) {
+      exact.push(cat);
+      continue;
+    }
+
+    const isPartial =
+      cat.id.includes(q) ||
+      cat.shortName.toLowerCase().includes(q) ||
+      cat.name.toLowerCase().includes(q) ||
+      (local !== "" && local.includes(q)) ||
+      (q.length >= 3 && aliases.some((a) => a.startsWith(q)));
+
+    if (isPartial) {
+      partial.push(cat);
+    }
+  }
+
+  return [...exact, ...partial];
+}
+
 export function getCategoryById(id: CategoryId): CategoryMeta {
   return CATEGORIES.find((c) => c.id === id) || CATEGORIES[0];
 }

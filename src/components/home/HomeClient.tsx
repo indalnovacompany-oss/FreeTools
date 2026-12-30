@@ -2,14 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, ChevronDown } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Search, ChevronDown, ArrowRight } from "lucide-react";
 import {
   CATEGORIES,
   TOOLS,
   CategoryId,
   getCategoryById,
+  getCategoryHref,
+  getLiveToolsByCategory,
   getToolById,
   getToolHref,
+  matchCategories,
 } from "@/config/tools";
 import { useApp } from "@/components/providers/AppProvider";
 import { COUNTRIES } from "@/config/countryTools";
@@ -19,22 +23,57 @@ import { ToolIcon } from "@/components/ui/ToolIcon";
 
 export function HomeClient() {
   const { t, localeCode, recentToolIds } = useApp();
+  const router = useRouter();
   const [activeCat, setActiveCat] = useState<"all" | CategoryId>("all");
   const [query, setQuery] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const q = query.trim().toLowerCase();
+  const matchedCategories = matchCategories(q, t.catNames);
+  const matchedCategoryIds = new Set(matchedCategories.map((c) => c.id));
+  const matchedCountries =
+    q.length >= 2
+      ? COUNTRIES.filter((c) => {
+          const name = c.name.toLowerCase();
+          return (
+            c.slug === q ||
+            c.code.toLowerCase() === q ||
+            (q === "usa" && c.slug === "us") ||
+            (q.length >= 3 && (name.includes(q) || c.slug.includes(q)))
+          );
+        })
+      : [];
+
   const visibleTools = TOOLS.filter((tool) => {
     const catOk = activeCat === "all" || tool.category === activeCat;
     const localName = getLocalizedToolName(tool, localeCode).toLowerCase();
     const queryOk =
       !q ||
+      matchedCategoryIds.has(tool.category) ||
       tool.name.toLowerCase().includes(q) ||
       localName.includes(q) ||
       tool.shortDesc.toLowerCase().includes(q) ||
       tool.seoKeywords.some((k) => k.toLowerCase().includes(q));
     return catOk && queryOk;
   });
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== "Enter" || !q) return;
+    e.preventDefault();
+    if (matchedCategories.length > 0) {
+      router.push(getCategoryHref(matchedCategories[0].id));
+      return;
+    }
+    if (matchedCountries.length === 1 && visibleTools.length === 0) {
+      router.push(`/country/${matchedCountries[0].slug}`);
+      return;
+    }
+    if (visibleTools.length === 1) {
+      router.push(getToolHref(visibleTools[0]));
+      return;
+    }
+    document.getElementById("all-tools")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   const popularTools = TOOLS.filter((tool) => tool.popular).slice(0, 4);
   const recentTools = recentToolIds
@@ -54,13 +93,14 @@ export function HomeClient() {
         </p>
 
         {/* Big Friendly Search */}
-        <div className="pt-1 max-w-xl mx-auto">
+        <div className="pt-1 max-w-xl mx-auto space-y-2.5">
           <div className="flex items-center gap-2.5 p-1.5 ps-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-sm transition focus-within:border-[var(--primary)] focus-within:ring-4 focus-within:ring-[#A3B291]/25">
             <Search className="w-4 h-4 text-[var(--ink-3)] shrink-0" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={handleSearchKeyDown}
               placeholder={t.searchPlaceholder}
               className="flex-1 min-w-0 bg-transparent text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-3)] py-2"
               aria-label={t.searchPlaceholder}
@@ -82,6 +122,47 @@ export function HomeClient() {
               </a>
             )}
           </div>
+
+          {/* Smart Category / Country Shortcut */}
+          {(matchedCategories.length > 0 || matchedCountries.length > 0) && (
+            <div className="flex flex-wrap items-center justify-center gap-2 animate-fade-up">
+              {matchedCategories.map((cat) => {
+                const count = getLiveToolsByCategory(cat.id).length;
+                return (
+                  <Link
+                    key={cat.id}
+                    href={getCategoryHref(cat.id)}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] hover:bg-[var(--bg-subtle)] text-xs sm:text-sm font-medium text-[var(--ink)] shadow-sm transition group"
+                  >
+                    <span
+                      className={`w-6 h-6 rounded-lg inline-flex items-center justify-center shrink-0 border ${cat.accentBgClass} ${cat.accentTextClass} ${cat.accentBorderClass}`}
+                    >
+                      <ToolIcon name={cat.icon} className="w-3.5 h-3.5" />
+                    </span>
+                    <span>
+                      Open all <strong className="font-semibold">{t.catNames[cat.id]}</strong>{" "}
+                      <span className="text-[var(--ink-3)] font-normal">({count})</span>
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--primary)] transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                );
+              })}
+
+              {matchedCountries.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/country/${c.slug}`}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] hover:border-[var(--primary)] hover:bg-[var(--bg-subtle)] text-xs sm:text-sm font-medium text-[var(--ink)] shadow-sm transition group"
+                >
+                  <CountryFlag code={c.code} className="w-5 h-3.5" />
+                  <span>
+                    Open <strong className="font-semibold">{c.name}</strong> tools
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[var(--primary)] transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
