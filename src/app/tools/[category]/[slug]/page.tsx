@@ -30,6 +30,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const isLive = tool.status === "live";
   const canonical = absoluteUrl(getToolHref(tool));
+  const toolOgImage = {
+    url: absoluteUrl(`${getToolHref(tool)}/opengraph-image`),
+    width: 1200,
+    height: 630,
+    alt: `${tool.name} — ${SITE_CONFIG.name}`,
+    type: "image/png",
+  };
 
   return {
     title: tool.seoTitle,
@@ -41,11 +48,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: tool.metaDescription,
       url: canonical,
       type: "website",
+      images: [toolOgImage],
     },
     twitter: {
       card: "summary_large_image",
       title: `${tool.seoTitle} | ${SITE_CONFIG.name}`,
       description: tool.metaDescription,
+      images: [toolOgImage.url],
     },
   };
 }

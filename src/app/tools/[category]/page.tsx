@@ -10,7 +10,7 @@ import {
   getCategoryHref,
   getToolHref,
 } from "@/config/tools";
-import { absoluteUrl } from "@/config/site";
+import { DEFAULT_OG_IMAGE, absoluteUrl } from "@/config/site";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -38,11 +38,13 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
       description: meta.metaDescription,
       url: canonical,
       type: "website",
+      images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: meta.seoTitle,
       description: meta.metaDescription,
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }

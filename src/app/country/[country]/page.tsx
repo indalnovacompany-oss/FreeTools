@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { COUNTRIES, getCountryBySlug, getToolsByCountry, getCountryToolHref } from "@/config/countryTools";
-import { SITE_CONFIG, absoluteUrl } from "@/config/site";
+import { SITE_CONFIG, DEFAULT_OG_IMAGE, absoluteUrl } from "@/config/site";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -26,7 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: meta.description,
     alternates: { canonical },
-    openGraph: { title: `${title} | ${SITE_CONFIG.name}`, description: meta.description, url: canonical },
+    openGraph: { title: `${title} | ${SITE_CONFIG.name}`, description: meta.description, url: canonical, images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: "summary_large_image", title, description: meta.description, images: [DEFAULT_OG_IMAGE.url] },
   };
 }
 

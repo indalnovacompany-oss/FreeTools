@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { BLOG_POSTS } from "@/config/blogPosts";
-import { SITE_CONFIG, absoluteUrl } from "@/config/site";
+import { SITE_CONFIG, DEFAULT_OG_IMAGE, absoluteUrl } from "@/config/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const TITLE = "Guides & Blog";
@@ -17,6 +17,13 @@ export const metadata: Metadata = {
     description: DESC,
     url: absoluteUrl("/blog"),
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESC,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

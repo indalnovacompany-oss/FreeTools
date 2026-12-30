@@ -19,3 +19,11 @@ export function absoluteUrl(path = "/"): string {
   if (!path || path === "/") return SITE_CONFIG.url;
   return `${SITE_CONFIG.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+export const DEFAULT_OG_IMAGE = {
+  url: absoluteUrl("/og-image.png"),
+  width: 1200,
+  height: 630,
+  alt: `${SITE_CONFIG.name} — 92 free browser tools for everyday work`,
+  type: "image/png",
+};

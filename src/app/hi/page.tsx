@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CATEGORIES, TOOLS, getToolHref, getCategoryHref } from "@/config/tools";
-import { SITE_CONFIG, absoluteUrl } from "@/config/site";
+import { SITE_CONFIG, DEFAULT_OG_IMAGE, absoluteUrl } from "@/config/site";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { JsonLd } from "@/components/seo/JsonLd";
 
-const HI_TITLE = `${SITE_CONFIG.name} हिन्दी — रोज़ के काम के 45 फ्री टूल्स`;
+const HI_TITLE = `${SITE_CONFIG.name} हिन्दी — रोज़ के काम के 92 फ्री टूल्स`;
 const HI_DESC =
   "बिना लॉगिन सीधे ब्राउज़र में चलने वाले फ्री PDF, EMI/SIP, छात्र कैलकुलेटर, टेक्स्ट, QR, बारकोड और डेवलपर टूल्स।";
 
@@ -27,6 +27,13 @@ export const metadata: Metadata = {
     url: absoluteUrl("/hi"),
     type: "website",
     locale: "hi_IN",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HI_TITLE,
+    description: HI_DESC,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

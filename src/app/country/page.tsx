@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { COUNTRIES, getToolsByCountry } from "@/config/countryTools";
-import { SITE_CONFIG, absoluteUrl } from "@/config/site";
+import { SITE_CONFIG, DEFAULT_OG_IMAGE, absoluteUrl } from "@/config/site";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: absoluteUrl("/country") },
-  openGraph: { title: `${TITLE} | ${SITE_CONFIG.name}`, description: DESC, url: absoluteUrl("/country") },
+  openGraph: { title: `${TITLE} | ${SITE_CONFIG.name}`, description: DESC, url: absoluteUrl("/country"), images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC, images: [DEFAULT_OG_IMAGE.url] },
 };
 
 export default function CountryDirectoryPage() {

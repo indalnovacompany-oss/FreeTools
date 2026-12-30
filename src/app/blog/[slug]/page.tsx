@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { BLOG_POSTS, getBlogPostBySlug, getRelatedBlogPosts } from "@/config/blogPosts";
 import { getToolById, getToolHref, getCategoryById } from "@/config/tools";
-import { SITE_CONFIG, absoluteUrl } from "@/config/site";
+import { SITE_CONFIG, DEFAULT_OG_IMAGE, absoluteUrl } from "@/config/site";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -33,11 +33,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       type: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
+      images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
+      images: [DEFAULT_OG_IMAGE.url],
     },
   };
 }

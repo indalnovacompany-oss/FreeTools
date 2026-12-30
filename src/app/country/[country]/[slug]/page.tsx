@@ -9,7 +9,7 @@ import {
   getCountryToolHref,
   getToolsByCountry,
 } from "@/config/countryTools";
-import { SITE_CONFIG, absoluteUrl } from "@/config/site";
+import { SITE_CONFIG, DEFAULT_OG_IMAGE, absoluteUrl } from "@/config/site";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { CountryToolWidget } from "@/components/tools/widgets/CountryToolWidget";
 import { CountryToolSeoContent } from "@/components/seo/CountryToolSeoContent";
@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: tool.description,
     alternates: { canonical },
-    openGraph: { title: `${title} | ${SITE_CONFIG.name}`, description: tool.description, url: canonical },
-    twitter: { card: "summary_large_image", title, description: tool.description },
+    openGraph: { title: `${title} | ${SITE_CONFIG.name}`, description: tool.description, url: canonical, images: [DEFAULT_OG_IMAGE] },
+    twitter: { card: "summary_large_image", title, description: tool.description, images: [DEFAULT_OG_IMAGE.url] },
   };
 }
 
