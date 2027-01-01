@@ -6,6 +6,7 @@ export type SeoLangCode = "hi" | "es" | "fr" | "de" | "ar" | "pt" | "ja";
 
 export interface SeoLangMeta {
   lang: SeoLangCode;
+  hreflang: string;
   localeCode: LocaleCode;
   ogLocale: string;
   countryCode: string;
@@ -31,6 +32,7 @@ export interface SeoLangMeta {
 export const SEO_LANGUAGES: SeoLangMeta[] = [
   {
     lang: "hi",
+    hreflang: "hi",
     localeCode: "hi-IN",
     ogLocale: "hi_IN",
     countryCode: "IN",
@@ -62,6 +64,7 @@ export const SEO_LANGUAGES: SeoLangMeta[] = [
   },
   {
     lang: "es",
+    hreflang: "es",
     localeCode: "es-ES",
     ogLocale: "es_ES",
     countryCode: "ES",
@@ -98,6 +101,7 @@ export const SEO_LANGUAGES: SeoLangMeta[] = [
   },
   {
     lang: "fr",
+    hreflang: "fr",
     localeCode: "fr-FR",
     ogLocale: "fr_FR",
     countryCode: "FR",
@@ -129,6 +133,7 @@ export const SEO_LANGUAGES: SeoLangMeta[] = [
   },
   {
     lang: "de",
+    hreflang: "de",
     localeCode: "de-DE",
     ogLocale: "de_DE",
     countryCode: "DE",
@@ -165,6 +170,7 @@ export const SEO_LANGUAGES: SeoLangMeta[] = [
   },
   {
     lang: "ar",
+    hreflang: "ar",
     localeCode: "ar-AE",
     ogLocale: "ar_AE",
     countryCode: "AE",
@@ -196,6 +202,7 @@ export const SEO_LANGUAGES: SeoLangMeta[] = [
   },
   {
     lang: "pt",
+    hreflang: "pt-BR",
     localeCode: "pt-BR",
     ogLocale: "pt_BR",
     countryCode: "BR",
@@ -232,6 +239,7 @@ export const SEO_LANGUAGES: SeoLangMeta[] = [
   },
   {
     lang: "ja",
+    hreflang: "ja",
     localeCode: "ja-JP",
     ogLocale: "ja_JP",
     countryCode: "JP",
@@ -277,10 +285,10 @@ export function getSeoLangMeta(lang: string): SeoLangMeta | undefined {
 /** Reciprocal hreflang map shared by `/`, all `/[lang]` hubs, and `sitemap.xml`. */
 export function getHubLanguageAlternates(): Record<string, string> {
   const map: Record<string, string> = {
-    en: absoluteUrl("/"),
+    "en-IN": absoluteUrl("/"),
   };
   for (const item of SEO_LANGUAGES) {
-    map[item.lang] = absoluteUrl(`/${item.lang}`);
+    map[item.hreflang] = absoluteUrl(`/${item.lang}`);
   }
   map["x-default"] = absoluteUrl("/");
   return map;

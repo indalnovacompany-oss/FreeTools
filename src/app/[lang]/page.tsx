@@ -10,6 +10,7 @@ import {
   getHubLanguageAlternates,
 } from "@/config/seoLocales";
 import { getLocalizedToolName } from "@/config/toolTranslations";
+import { hasLocalizedVersion } from "@/config/localizedTools";
 import { getCountryBySlug } from "@/config/countryTools";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { CountryFlag } from "@/components/ui/CountryFlag";
@@ -78,23 +79,28 @@ export default async function LocalizedHubPage({ params }: LangPageProps) {
     name: meta.h1,
     description: meta.description,
     url: canonical,
-    inLanguage: meta.lang,
+    inLanguage: meta.hreflang,
     isPartOf: { "@type": "WebSite", name: SITE_CONFIG.name, url: SITE_CONFIG.url },
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: TOOLS.length,
-      itemListElement: TOOLS.map((tool, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: getLocalizedToolName(tool, meta.localeCode),
-        url: absoluteUrl(getToolHref(tool)),
-      })),
+      itemListElement: TOOLS.map((tool, index) => {
+        const href = hasLocalizedVersion(meta.lang, tool.category, tool.slug)
+          ? `/${meta.lang}/tools/${tool.category}/${tool.slug}`
+          : getToolHref(tool);
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: getLocalizedToolName(tool, meta.localeCode),
+          url: absoluteUrl(href),
+        };
+      }),
     },
   };
 
   return (
     <div
-      lang={meta.lang}
+      lang={meta.hreflang}
       dir={meta.dir}
       className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-10 space-y-10"
     >
@@ -192,10 +198,15 @@ export default async function LocalizedHubPage({ params }: LangPageProps) {
                 </Link>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-                {catTools.map((tool) => (
+                {catTools.map((tool) => {
+                  const isLocalized = hasLocalizedVersion(meta.lang, tool.category, tool.slug);
+                  const href = isLocalized
+                    ? `/${meta.lang}/tools/${tool.category}/${tool.slug}`
+                    : getToolHref(tool);
+                  return (
                   <Link
                     key={tool.id}
-                    href={getToolHref(tool)}
+                    href={href}
                     className="tool-card p-3.5 sm:p-4 flex flex-col items-start gap-2.5 group"
                   >
                     <span
@@ -208,11 +219,12 @@ export default async function LocalizedHubPage({ params }: LangPageProps) {
                         {getLocalizedToolName(tool, meta.localeCode)}
                       </div>
                       <div className="hidden sm:block text-xs text-[var(--ink-3)] mt-0.5 truncate">
-                        {tool.name}
+                        {isLocalized ? meta.nativeLabel : tool.name}
                       </div>
                     </div>
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             </div>
           );

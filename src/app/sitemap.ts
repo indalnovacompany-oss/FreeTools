@@ -9,10 +9,14 @@ import {
 import { COUNTRIES, COUNTRY_TOOLS, getCountryToolHref } from "@/config/countryTools";
 import { BLOG_POSTS } from "@/config/blogPosts";
 import { SEO_LANGUAGES, getHubLanguageAlternates } from "@/config/seoLocales";
+import {
+  getAllLocalizedToolParams,
+  getToolHreflangAlternates,
+} from "@/config/localizedTools";
 import { absoluteUrl } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const updated = "2026-12-30";
+  const updated = "2027-01-01";
 
   const hubAlternates = getHubLanguageAlternates();
 
@@ -49,12 +53,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  const liveToolPages: MetadataRoute.Sitemap = getLiveTools().map((tool) => ({
-    url: absoluteUrl(getToolHref(tool)),
-    lastModified: tool.updatedAt,
-    changeFrequency: "monthly",
-    priority: tool.popular ? 0.9 : 0.8,
-  }));
+  const liveToolPages: MetadataRoute.Sitemap = getLiveTools().map((tool) => {
+    const hreflangs = getToolHreflangAlternates(tool.category, tool.slug);
+    return {
+      url: absoluteUrl(getToolHref(tool)),
+      lastModified: tool.updatedAt,
+      changeFrequency: "monthly",
+      priority: tool.popular ? 0.9 : 0.8,
+      ...(hreflangs ? { alternates: { languages: hreflangs } } : {}),
+    };
+  });
+
+  const localizedToolPages: MetadataRoute.Sitemap = getAllLocalizedToolParams().map((p) => {
+    const hreflangs = getToolHreflangAlternates(p.category, p.slug);
+    return {
+      url: absoluteUrl(`/${p.lang}/tools/${p.category}/${p.slug}`),
+      lastModified: updated,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      ...(hreflangs ? { alternates: { languages: hreflangs } } : {}),
+    };
+  });
 
   const countryHubPages: MetadataRoute.Sitemap = COUNTRIES.map((c) => ({
     url: absoluteUrl(`/country/${c.slug}`),
@@ -81,6 +100,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPages,
     ...categoryPages,
     ...liveToolPages,
+    ...localizedToolPages,
     ...countryHubPages,
     ...countryToolPages,
     ...blogPostPages,

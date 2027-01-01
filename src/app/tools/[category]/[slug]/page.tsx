@@ -8,6 +8,7 @@ import {
   getToolHref,
 } from "@/config/tools";
 import { absoluteUrl, SITE_CONFIG } from "@/config/site";
+import { getToolHreflangAlternates } from "@/config/localizedTools";
 import { ToolWorkspace } from "@/components/tools/ToolWorkspace";
 import { ToolSeoContent } from "@/components/seo/ToolSeoContent";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const isLive = tool.status === "live";
   const canonical = absoluteUrl(getToolHref(tool));
+  const hreflangs = getToolHreflangAlternates(tool.category, tool.slug);
   const toolOgImage = {
     url: absoluteUrl(`${getToolHref(tool)}/opengraph-image`),
     width: 1200,
@@ -42,7 +44,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: tool.seoTitle,
     description: tool.metaDescription,
     keywords: tool.seoKeywords,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      ...(hreflangs ? { languages: hreflangs } : {}),
+    },
     robots: isLive ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title: `${tool.seoTitle} | ${SITE_CONFIG.name}`,
