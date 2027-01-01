@@ -34,6 +34,26 @@ const CATEGORY_GUIDE: Record<
       "Password-protected or corrupted PDFs must be decrypted before editing.",
     ],
   },
+  image: {
+    blogSlug: "how-to-merge-split-rotate-pdf-privately-in-browser",
+    benefits: [
+      "Convert JPG, PNG, WebP, GIF, BMP, HEIC, and DNG previews directly in your browser — personal photos never leave your device.",
+      "Full control over output format (JPG/PNG/WebP), quality slider, max width resolution, and live before/after file size.",
+      "No account, no daily limits, and zero watermarks on downloaded images.",
+    ],
+    tips: "For the smallest web-friendly files, pick WebP at 75%–85% quality. When converting transparent PNG/WebP icons or logos to JPG, choose a background color (white by default). Note that DNG conversion extracts the embedded JPEG preview inside the file — raw-only DNGs without an embedded preview require desktop RAW software.",
+    defaultSteps: (name) => [
+      `Drop or select your image file inside the ${name} workspace above.`,
+      "Choose your target output format: JPG, PNG, or WebP.",
+      "Adjust Quality (%) to balance sharpness and file size, or resize via Max Width.",
+      "Preview the output and click Download to save locally.",
+    ],
+    defaultLimits: [
+      "Supports JPG, PNG, WebP, GIF (first frame), BMP, HEIC/HEIF, and DNG files with embedded JPEG previews.",
+      "Runs strictly inside browser memory — large images depend on your device RAM.",
+      "No photos are ever uploaded to a server.",
+    ],
+  },
   money: {
     blogSlug: "emi-vs-sip-how-compounding-works-for-you",
     benefits: [

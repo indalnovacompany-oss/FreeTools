@@ -185,6 +185,64 @@ export const TOOL_SEO_CONTENT: Record<string, ToolSeoSection> = {
     ],
   },
 
+  "dng-to-jpg": {
+    whatItDoes: "Converts DNG (Digital Negative) RAW photos into JPG, PNG, or WebP right inside your browser by extracting the highest-resolution embedded JPEG preview inside the TIFF/DNG structure and re-encoding it with your chosen resolution, quality, and file-size controls.",
+    howToUse: [
+      "Drop or select a .dng file from iPhone ProRAW, Android RAW, DSLR, or Lightroom.",
+      "Choose JPG, PNG, or WebP output format.",
+      "Adjust Quality (%) to control file size and pick a Max Width resolution if you want to resize.",
+      "Review the live preview and size comparison, then click Download.",
+    ],
+    formatsAndLimits: [
+      "Works on DNG files that contain an embedded JPEG preview (standard in iPhone, Pixel, Samsung, and Lightroom DNG exports).",
+      "Raw-only DNG files without an embedded preview require desktop RAW demosaicing software such as Darktable, RawTherapee, or Lightroom.",
+    ],
+    privacy: "Your DNG photo is parsed and converted strictly inside browser memory — zero files are uploaded to any server.",
+    faqs: [
+      { q: "Are my RAW DNG photos uploaded anywhere?", a: "Never. Extraction, resizing, and conversion run 100% inside your browser tab." },
+      { q: "Can I shrink a large DNG preview into a smaller JPG?", a: "Yes. Lower the Quality slider (e.g. 75–85%) or set Max Width to 1920px or 1280px to cut file size sharply." },
+      { q: "Why didn't my DNG convert?", a: "If a DNG file has no embedded JPEG preview (pure Bayer sensor data only), a full desktop RAW developer is needed to demosaic it." },
+    ],
+  },
+  "heic-to-jpg": {
+    whatItDoes: "Converts Apple iPhone HEIC and HEIF photos into universally compatible JPG, PNG, or WebP images locally in your browser using heic2any — complete with resolution resizing, quality sliders, and live file size comparisons.",
+    howToUse: [
+      "Drop or choose any .heic or .heif photo from your iPhone or iPad.",
+      "Select JPG (best compatibility), PNG (lossless), or WebP (smallest web size).",
+      "Adjust Quality and Max Width resolution as needed.",
+      "Click Download to save your converted photo instantly.",
+    ],
+    formatsAndLimits: [
+      "Supports HEIC and HEIF single-image files.",
+      "Decoding runs in browser memory, so very large photos may take 1–3 seconds on older phones.",
+    ],
+    privacy: "HEIC decoding runs completely offline on your device with zero server uploads.",
+    faqs: [
+      { q: "Is HEIC to JPG completely free with no watermark?", a: "Yes. No account, no daily limit, and no watermark." },
+      { q: "Does converting HEIC to JPG keep image quality?", a: "At 88%–95% quality, JPG output looks virtually identical while opening on every Windows PC, Android phone, and web portal." },
+      { q: "Are my personal iPhone photos sent to a server?", a: "No. Everything runs locally inside your browser tab." },
+    ],
+  },
+  "image-converter": {
+    whatItDoes: "All-in-one browser image converter supporting JPG, PNG, WebP, GIF, BMP, HEIC/HEIF, and DNG previews with live controls for output format (JPG/PNG/WebP), quality, max width resolution, transparency background color, and before/after file size.",
+    howToUse: [
+      "Drop any supported image (JPG, PNG, WebP, GIF, BMP, HEIC, or DNG).",
+      "Pick output format: JPG, PNG, or WebP.",
+      "Tune Quality (%) to compress file size or select a Max Width resolution preset.",
+      "Preview the result and click Download.",
+    ],
+    formatsAndLimits: [
+      "Animated GIFs convert their first frame to a static JPG, PNG, or WebP image.",
+      "Transparent PNG/WebP areas fill with your chosen background color when exported to JPG.",
+    ],
+    privacy: "100% browser-side processing — images never leave your device.",
+    faqs: [
+      { q: "Which format gives the smallest file size for websites?", a: "WebP at 75%–85% quality usually delivers the smallest file size with crisp detail." },
+      { q: "Can I resize photos for exam or job portal forms?", a: "Yes. Use Max Width (1280px or 800px) combined with the Quality slider and watch the live KB/MB readout." },
+      { q: "Are my images uploaded or stored?", a: "Never — everything processes locally inside your browser." },
+    ],
+  },
+
   "cgpa-calculator": {
     whatItDoes: "CGPA to % converts grades using CBSE (×9.5), VTU ((−0.75)×10), Anna University (×10), 4.0, and 5.0 scale presets.",
     howToUse: ["Select your formula preset.", "Enter your CGPA.", "Click Copy to copy the percentage."],

@@ -1,4 +1,4 @@
-export type CategoryId = "pdf" | "money" | "calc" | "text" | "util" | "dev";
+export type CategoryId = "pdf" | "image" | "money" | "calc" | "text" | "util" | "dev";
 export type ToolStatus = "live";
 
 export interface ToolDefinition {
@@ -28,6 +28,7 @@ export interface ToolDefinition {
     | "barcode"
     | "text-to-pdf"
     | "image-to-pdf"
+    | "image-conv"
     | "currency"
     | "amazon"
     | "dev-ai"
@@ -68,6 +69,20 @@ export const CATEGORIES: CategoryMeta[] = [
     accentTextClass: "text-[#364230] dark:text-[#C5D1B8]",
     accentBorderClass: "border-[#D5DBC9] dark:border-[#607157]/40",
     dotClass: "bg-[#364230] dark:bg-[#A3B291]",
+  },
+  {
+    id: "image",
+    name: "Image Tools",
+    shortName: "Image",
+    description: "DNG, HEIC, JPG, PNG, WebP & GIF",
+    seoTitle: "Free Browser Image Converter — DNG, HEIC, JPG, PNG, WebP & GIF",
+    metaDescription: "Convert DNG, HEIC, JPG, PNG, WebP, and GIF images directly in your browser with resolution, quality, and file-size controls. Zero uploads.",
+    updatedAt: "2027-01-01",
+    icon: "ImageIcon",
+    accentBgClass: "bg-[#EDF1E7] dark:bg-[#607157]/30",
+    accentTextClass: "text-[#364230] dark:text-[#C5D1B8]",
+    accentBorderClass: "border-[#CFD8C4] dark:border-[#607157]/40",
+    dotClass: "bg-[#607157] dark:bg-[#C2CFAB]",
   },
   {
     id: "money",
@@ -150,7 +165,7 @@ const t = (
 });
 
 /**
- * 74 REAL, 100% BROWSER-SIDE WORKING CORE TOOLS (+ 45 country-specific tools in countryTools.ts = 119 total)
+ * 77 REAL, 100% BROWSER-SIDE WORKING CORE TOOLS (+ 45 country-specific tools in countryTools.ts = 122 total)
  * Zero image tools · Zero resume builder · Zero AI · Zero backend uploads
  */
 export const TOOLS: ToolDefinition[] = [
@@ -235,6 +250,35 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: "Image to PDF Converter Online Free — JPG, PNG & WebP",
     seoKeywords: ["image to pdf", "jpg to pdf converter free", "png to pdf online", "combine images into pdf"],
     applicationCategory: "UtilitiesApplication", icon: "ImagePlus", popular: true,
+  }),
+
+  // ── 1B. IMAGE CONVERTERS (3) ───────────────────────────────────────────────
+  t({
+    id: "dng-to-jpg", slug: "dng-to-jpg", category: "image", suite: "image-conv",
+    name: "DNG to JPG", h1: "DNG to JPG Converter Online Free (Browser-Side)",
+    shortDesc: "Convert DNG previews to JPG", longDesc: "Extract and convert embedded JPEG previews from DNG RAW files to JPG, PNG, or WebP with quality and resize controls.",
+    metaDescription: "Convert DNG RAW photos to JPG, PNG, or WebP directly in your browser with resolution, quality, and file size controls. Zero uploads or watermarks.",
+    seoTitle: "DNG to JPG Converter Online Free — No Upload",
+    seoKeywords: ["dng to jpg converter", "convert dng to jpg free", "dng raw to jpg online", "proraw dng to jpg"],
+    applicationCategory: "UtilitiesApplication", icon: "ImageIcon", popular: true,
+  }),
+  t({
+    id: "heic-to-jpg", slug: "heic-to-jpg", category: "image", suite: "image-conv",
+    name: "HEIC to JPG", h1: "HEIC to JPG Converter Online Free (iPhone Photos)",
+    shortDesc: "iPhone HEIC → JPG/PNG/WebP", longDesc: "Convert iPhone HEIC and HEIF photos to JPG, PNG, or WebP directly inside your browser with resolution and quality sliders.",
+    metaDescription: "Convert iPhone HEIC and HEIF images to JPG, PNG, or WebP right in your browser with quality, resize, and file size control. No upload required.",
+    seoTitle: "HEIC to JPG Converter Online Free — No Upload",
+    seoKeywords: ["heic to jpg converter", "iphone heic to jpg free", "heif to jpg online"],
+    applicationCategory: "UtilitiesApplication", icon: "ImageIcon", popular: true,
+  }),
+  t({
+    id: "image-converter", slug: "image-converter", category: "image", suite: "image-conv",
+    name: "Image Converter", h1: "Free Image Converter (JPG, PNG, WebP, GIF, HEIC, DNG)",
+    shortDesc: "Resize, compress & convert", longDesc: "Convert PNG, JPG, GIF, WebP, BMP, HEIC, and DNG images with resolution, quality, background fill, and file-size controls.",
+    metaDescription: "Free browser image converter supporting JPG, PNG, WebP, GIF, HEIC, and DNG with resolution resizing, quality slider, and live file size preview.",
+    seoTitle: "Free Online Image Converter — JPG, PNG, WebP, GIF, HEIC & DNG",
+    seoKeywords: ["online image converter free", "png to jpg converter", "webp to jpg", "gif to jpg", "image compressor resize"],
+    applicationCategory: "UtilitiesApplication", icon: "ImageIcon",
   }),
 
   // ── 2. MONEY CALCULATORS (10) ──────────────────────────────────────────────
@@ -863,7 +907,7 @@ export function getRelatedTools(tool: ToolDefinition, limit = 4): ToolDefinition
 
 export const FAQS = [
   { q: "Are all tools free with no login?", a: "Yes. Every tool on iLove Free Tool is free with no account and no watermark." },
-  { q: "Do my PDFs or text get uploaded?", a: "No. All 119 tools process your files and inputs directly inside your browser — nothing is uploaded to a server." },
+  { q: "Do my PDFs or text get uploaded?", a: "No. All 122 tools process your files and inputs directly inside your browser — nothing is uploaded to a server." },
   { q: "Can I use it on mobile?", a: "Yes. Every page is mobile-first and works cleanly on phones, tablets, and desktops." },
   { q: "Can I change currency and language?", a: "Yes. Click the flag button at the top to switch countries, currencies, and languages." },
 ];

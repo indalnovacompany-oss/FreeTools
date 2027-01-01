@@ -22,6 +22,7 @@ import { getLocalizedToolName } from "./toolTranslations";
 
 export const CATEGORY_ALIASES: Record<CategoryId, string[]> = {
   pdf: ["pdf", "pdfs", "document", "documents", "doc", "docs"],
+  image: ["image", "images", "photo", "photos", "pic", "dng", "heic", "heif", "jpg", "jpeg", "png", "webp", "gif", "raw"],
   money: ["money", "finance", "financial", "loan", "interest", "tax", "seller", "banking"],
   calc: ["calc", "calculator", "calculators", "student", "study", "daily", "math", "marks", "grade"],
   text: ["text", "string", "words", "writing", "font", "fonts", "bio"],

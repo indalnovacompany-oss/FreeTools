@@ -29,6 +29,7 @@ const QrWidget = dynamic(() => import("./widgets/QrWidget").then((m) => m.QrWidg
 const BarcodeWidget = dynamic(() => import("./widgets/BarcodeWidget").then((m) => m.BarcodeWidget), { loading: Skeleton });
 const TextToPdfWidget = dynamic(() => import("./widgets/TextToPdfWidget").then((m) => m.TextToPdfWidget), { loading: Skeleton });
 const ImageToPdfWidget = dynamic(() => import("./widgets/ImageToPdfWidget").then((m) => m.ImageToPdfWidget), { loading: Skeleton });
+const ImageConverterWidget = dynamic(() => import("./widgets/ImageConverterWidget").then((m) => m.ImageConverterWidget), { loading: Skeleton });
 const CurrencyConverterWidget = dynamic(() => import("./widgets/CurrencyConverterWidget").then((m) => m.CurrencyConverterWidget), { loading: Skeleton });
 const AmazonShippingWidget = dynamic(() => import("./widgets/AmazonShippingWidget").then((m) => m.AmazonShippingWidget), { loading: Skeleton });
 const DevAiSuite = dynamic(() => import("./widgets/DevAiSuite").then((m) => m.DevAiSuite), { loading: Skeleton });
@@ -53,6 +54,13 @@ export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
         return <TextToPdfWidget />;
       case "image-to-pdf":
         return <ImageToPdfWidget />;
+      case "image-conv":
+        return (
+          <ImageConverterWidget
+            mode={tool.id === "dng-to-jpg" ? "dng" : tool.id === "heic-to-jpg" ? "heic" : "all"}
+            defaultFormat="image/jpeg"
+          />
+        );
       case "money":
         return <MoneySuite toolId={tool.id} />;
       case "calc":

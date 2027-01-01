@@ -65,6 +65,15 @@ const CATEGORY_SEO_GUIDES: Record<
       { q: "What size PDF can I edit?", a: "There is no server upload limit; maximum file size depends only on your device's available memory." },
     ],
   },
+  image: {
+    overview:
+      "Convert DNG previews, iPhone HEIC/HEIF photos, PNG, JPG, WebP, and GIF images directly inside your browser with live resolution resizing, quality sliders, transparency background fill, and instant file-size comparisons.",
+    faqs: [
+      { q: "Do my photos ever get uploaded to a server?", a: "No. All image decoding, resizing, and compression run locally inside your browser tab." },
+      { q: "How does DNG to JPG work for free in the browser?", a: "It extracts the largest embedded JPEG preview from your DNG file (iPhone ProRAW, Android RAW, Lightroom) and lets you export it as JPG, PNG, or WebP." },
+      { q: "Can I control output resolution and file size?", a: "Yes — adjust the Quality slider (10–100%) and Max Width preset while watching the live output file size." },
+    ],
+  },
   money: {
     overview:
       "Plan loans, investments, taxes, discounts, seller fees, and currency conversions in seconds. All financial calculators automatically format amounts using your selected currency from the top flag menu (INR, USD, GBP, EUR, AED, BRL, JPY) with interactive sliders and transparent principal-versus-interest splits.",
