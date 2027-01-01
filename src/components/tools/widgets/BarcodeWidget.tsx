@@ -3,11 +3,14 @@
 import { useState, useEffect, useRef } from "react";
 import JsBarcode from "jsbarcode";
 import { Download } from "lucide-react";
+import { triggerBlobDownload } from "@/lib/download";
+import { DownloadReadyBanner, type ReadyFile } from "@/components/tools/DownloadReadyBanner";
 
 export function BarcodeWidget() {
   const [value, setValue] = useState("ILOVEFREETOOL");
   const [format, setFormat] = useState<"CODE128" | "CODE39" | "EAN13">("CODE128");
   const [err, setErr] = useState("");
+  const [readyFile, setReadyFile] = useState<ReadyFile | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -34,12 +37,13 @@ export function BarcodeWidget() {
   }, [value, format]);
 
   const downloadPng = () => {
-    const url = canvasRef.current?.toDataURL("image/png");
-    if (!url) return;
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `barcode-${format.toLowerCase()}.png`;
-    a.click();
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const res = triggerBlobDownload(blob, `barcode-${format.toLowerCase()}.png`, readyFile?.url);
+      setReadyFile({ blob, ...res });
+    }, "image/png");
   };
 
   return (
@@ -88,6 +92,9 @@ export function BarcodeWidget() {
           <Download className="w-4 h-4" />
           Download PNG Barcode
         </button>
+        <div className="w-full">
+          <DownloadReadyBanner file={readyFile} />
+        </div>
       </div>
     </div>
   );

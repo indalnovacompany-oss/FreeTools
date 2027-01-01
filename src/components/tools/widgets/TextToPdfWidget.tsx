@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { triggerBlobDownload, friendlyFileError } from "@/lib/download";
+import { DownloadReadyBanner, type ReadyFile } from "@/components/tools/DownloadReadyBanner";
 import {
   Printer,
   Download,
@@ -220,6 +222,7 @@ export function TextToPdfWidget() {
   const [stats, setStats] = useState({ words: 21, chars: 118 });
   const [downloading, setDownloading] = useState(false);
   const [dlNote, setDlNote] = useState("");
+  const [readyFile, setReadyFile] = useState<ReadyFile | null>(null);
   const editorRef = useRef<HTMLDivElement>(null);
 
   const fontClass =
@@ -550,25 +553,19 @@ export function TextToPdfWidget() {
 
       const bytes = await doc.save();
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
       const fileSlug =
         (title.trim() || "document")
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-|-$/g, "") || "document";
-      a.href = url;
-      a.download = `${fileSlug}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      const res = triggerBlobDownload(blob, `${fileSlug}.pdf`, readyFile?.url);
+      setReadyFile({ blob, ...res });
 
       if (hadUnsupportedChars) {
         setDlNote("Some Hindi/emoji characters cannot be embedded directly — use 'Print PDF' for full Unicode/Hindi support.");
       }
-    } catch {
-      setDlNote("Could not generate PDF directly. Please use 'Print PDF' → Save as PDF.");
+    } catch (e) {
+      setDlNote(friendlyFileError(e, "pdf"));
     } finally {
       setDownloading(false);
     }
@@ -802,6 +799,7 @@ export function TextToPdfWidget() {
         {dlNote && (
           <p className="text-xs text-[#8C6A1D] dark:text-[#EBD17C]">{dlNote}</p>
         )}
+        <DownloadReadyBanner file={readyFile} />
       </div>
     </div>
   );

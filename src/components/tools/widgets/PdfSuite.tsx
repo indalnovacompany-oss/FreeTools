@@ -3,6 +3,8 @@
 import { useState, useRef } from "react";
 import { PDFDocument, StandardFonts, degrees, rgb } from "pdf-lib";
 import { Upload, Download, Trash2, ArrowUp, ArrowDown, FileText, AlertCircle } from "lucide-react";
+import { triggerBlobDownload, friendlyFileError } from "@/lib/download";
+import { DownloadReadyBanner, type ReadyFile } from "@/components/tools/DownloadReadyBanner";
 
 function parsePageSpec(spec: string, totalPages: number): number[] {
   const out = new Set<number>();
@@ -28,16 +30,6 @@ function parsePageSpec(spec: string, totalPages: number): number[] {
   return Array.from(out).sort((x, y) => x - y);
 }
 
-function downloadBytes(bytes: Uint8Array, fileName: string) {
-  const blob = new Blob([bytes as unknown as BlobPart], { type: "application/pdf" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = fileName;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
-
 export function PdfSuite({ toolId }: { toolId: string }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const isMerge = toolId === "merge-pdf";
@@ -47,6 +39,13 @@ export function PdfSuite({ toolId }: { toolId: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [doneMsg, setDoneMsg] = useState("");
+  const [readyFile, setReadyFile] = useState<ReadyFile | null>(null);
+
+  const emitDownload = (bytes: Uint8Array, fileName: string) => {
+    const blob = new Blob([bytes as unknown as BlobPart], { type: "application/pdf" });
+    const res = triggerBlobDownload(blob, fileName, readyFile?.url);
+    setReadyFile({ blob, ...res });
+  };
 
   // Tool-specific options
   const [pageSpec, setPageSpec] = useState("1-2");
@@ -95,8 +94,8 @@ export function PdfSuite({ toolId }: { toolId: string }) {
         if (toolId === "rotate-pdf") {
           setPageSpec("");
         }
-      } catch {
-        setError("Could not read this PDF. It may be corrupted or password-protected.");
+      } catch (e) {
+        setError(friendlyFileError(e, "pdf"));
         setFiles([]);
         setPageCount(0);
       }
@@ -135,7 +134,7 @@ export function PdfSuite({ toolId }: { toolId: string }) {
           copied.forEach((p) => merged.addPage(p));
         }
         const out = await merged.save();
-        downloadBytes(out, "merged.pdf");
+        emitDownload(out, "merged.pdf");
         setDoneMsg(`Merged ${files.length} PDFs (${merged.getPageCount()} pages total).`);
       } else if (toolId === "split-pdf") {
         const src = await PDFDocument.load(await files[0].arrayBuffer());
@@ -148,7 +147,7 @@ export function PdfSuite({ toolId }: { toolId: string }) {
         const outDoc = await PDFDocument.create();
         const copied = await outDoc.copyPages(src, indices);
         copied.forEach((p) => outDoc.addPage(p));
-        downloadBytes(await outDoc.save(), `split-${files[0].name}`);
+        emitDownload(await outDoc.save(), `split-${files[0].name}`);
         setDoneMsg(`Extracted ${indices.length} page(s) into a new PDF.`);
       } else if (toolId === "rotate-pdf") {
         const doc = await PDFDocument.load(await files[0].arrayBuffer());
@@ -163,7 +162,7 @@ export function PdfSuite({ toolId }: { toolId: string }) {
           const page = doc.getPage(i);
           page.setRotation(degrees((page.getRotation().angle + angle) % 360));
         }
-        downloadBytes(await doc.save(), `rotated-${files[0].name}`);
+        emitDownload(await doc.save(), `rotated-${files[0].name}`);
         setDoneMsg(`Rotated ${targets.length} page(s) by ${angle}°.`);
       } else if (toolId === "delete-pdf-pages") {
         const doc = await PDFDocument.load(await files[0].arrayBuffer());
@@ -180,7 +179,7 @@ export function PdfSuite({ toolId }: { toolId: string }) {
           return;
         }
         for (const idx of toDelete) doc.removePage(idx);
-        downloadBytes(await doc.save(), `trimmed-${files[0].name}`);
+        emitDownload(await doc.save(), `trimmed-${files[0].name}`);
         setDoneMsg(`Deleted ${toDelete.length} page(s). ${doc.getPageCount()} remaining.`);
       } else if (toolId === "pdf-page-numbers") {
         const doc = await PDFDocument.load(await files[0].arrayBuffer());
@@ -193,7 +192,7 @@ export function PdfSuite({ toolId }: { toolId: string }) {
           const x = pos === "left" ? 32 : pos === "right" ? width - textW - 32 : (width - textW) / 2;
           page.drawText(label, { x, y: 20, size: 10, font, color: rgb(0.25, 0.28, 0.25) });
         });
-        downloadBytes(await doc.save(), `numbered-${files[0].name}`);
+        emitDownload(await doc.save(), `numbered-${files[0].name}`);
         setDoneMsg(`Added page numbers to ${pages.length} page(s).`);
       } else if (toolId === "pdf-watermark") {
         const text = watermarkText.trim();
@@ -219,7 +218,7 @@ export function PdfSuite({ toolId }: { toolId: string }) {
             rotate: degrees(38),
           });
         }
-        downloadBytes(await doc.save(), `watermarked-${files[0].name}`);
+        emitDownload(await doc.save(), `watermarked-${files[0].name}`);
         setDoneMsg(`Stamped watermark on ${pages.length} page(s).`);
       } else if (toolId === "pdf-metadata") {
         const doc = await PDFDocument.load(await files[0].arrayBuffer());
@@ -232,11 +231,11 @@ export function PdfSuite({ toolId }: { toolId: string }) {
             .map((k) => k.trim())
             .filter(Boolean)
         );
-        downloadBytes(await doc.save(), `meta-${files[0].name}`);
-        setDoneMsg("Updated PDF metadata and downloaded your file.");
+        emitDownload(await doc.save(), `meta-${files[0].name}`);
+        setDoneMsg("Updated PDF metadata and prepared your file.");
       }
-    } catch {
-      setError("Failed to process PDF. Make sure it is not encrypted or corrupted.");
+    } catch (e) {
+      setError(friendlyFileError(e, "pdf"));
     } finally {
       setBusy(false);
     }
@@ -451,6 +450,7 @@ export function PdfSuite({ toolId }: { toolId: string }) {
           {doneMsg}
         </div>
       )}
+      <DownloadReadyBanner file={readyFile} />
 
       <button
         type="button"

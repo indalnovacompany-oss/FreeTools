@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Upload, Download, Loader2, RefreshCw } from "lucide-react";
+import { triggerBlobDownload, friendlyFileError } from "@/lib/download";
+import { DownloadReadyBanner, type ReadyFile } from "@/components/tools/DownloadReadyBanner";
 
 type OutFormat = "image/jpeg" | "image/png" | "image/webp";
 
@@ -222,6 +224,7 @@ export function ImageConverterWidget({
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
+  const [readyFile, setReadyFile] = useState<ReadyFile | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -298,7 +301,8 @@ export function ImageConverterWidget({
       setSourceImg(null);
       setOutBlob(null);
       setOutDims(null);
-      setError(e instanceof Error ? e.message : "Could not process this image file.");
+      setReadyFile(null);
+      setError(friendlyFileError(e, "image"));
     } finally {
       setBusy(false);
     }
@@ -308,12 +312,8 @@ export function ImageConverterWidget({
     if (!outBlob || !file) return;
     const base = file.name.replace(/\.[^.]+$/, "") || "converted-image";
     const ext = FORMAT_LABELS[outFormat].ext;
-    const a = document.createElement("a");
-    a.href = outUrl;
-    a.download = `${base}.${ext}`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    const res = triggerBlobDownload(outBlob, `${base}.${ext}`, readyFile?.url);
+    setReadyFile({ blob: outBlob, ...res });
   };
 
   const reset = () => {
@@ -326,6 +326,7 @@ export function ImageConverterWidget({
     setOutBlob(null);
     setOutDims(null);
     setSourceNote("");
+    setReadyFile(null);
     setError("");
   };
 
@@ -526,6 +527,7 @@ export function ImageConverterWidget({
                   New
                 </button>
               </div>
+              <DownloadReadyBanner file={readyFile} />
             </div>
 
             {/* Live Preview */}

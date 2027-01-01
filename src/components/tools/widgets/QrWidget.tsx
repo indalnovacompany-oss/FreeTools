@@ -3,12 +3,15 @@
 import { useState, useEffect, useRef } from "react";
 import QRCode from "qrcode";
 import { Download, Upload } from "lucide-react";
+import { triggerBlobDownload } from "@/lib/download";
+import { DownloadReadyBanner, type ReadyFile } from "@/components/tools/DownloadReadyBanner";
 
 export function QrWidget() {
   const [tab, setTab] = useState<"url" | "upi" | "wifi">("url");
   const [text, setText] = useState("https://ilovefreetool.in");
   const [color, setColor] = useState("#364230");
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
+  const [readyFile, setReadyFile] = useState<ReadyFile | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -49,12 +52,13 @@ export function QrWidget() {
   }, [tab, text, color, logoUrl]);
 
   const downloadPng = () => {
-    const url = canvasRef.current?.toDataURL("image/png");
-    if (!url) return;
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "ilovefreetool-qr.png";
-    a.click();
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const res = triggerBlobDownload(blob, "ilovefreetool-qr.png", readyFile?.url);
+      setReadyFile({ blob, ...res });
+    }, "image/png");
   };
 
   return (
@@ -150,6 +154,9 @@ export function QrWidget() {
           <Download className="w-4 h-4" />
           Download Scannable PNG
         </button>
+        <div className="w-full">
+          <DownloadReadyBanner file={readyFile} />
+        </div>
       </div>
     </div>
   );

@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Upload, Download, Loader2, ArrowUp, ArrowDown, Trash2, ImagePlus } from "lucide-react";
+import { triggerBlobDownload, friendlyFileError } from "@/lib/download";
+import { DownloadReadyBanner, type ReadyFile } from "@/components/tools/DownloadReadyBanner";
 
 interface ImgItem {
   id: string;
@@ -78,6 +80,7 @@ export function ImageToPdfWidget() {
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
+  const [readyFile, setReadyFile] = useState<ReadyFile | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -175,8 +178,6 @@ export function ImageToPdfWidget() {
 
       const outBytes = await doc.save();
       const blob = new Blob([outBytes as BlobPart], { type: "application/pdf" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
       const cleanName =
         filename
           .trim()
@@ -184,14 +185,10 @@ export function ImageToPdfWidget() {
           .replace(/\.pdf$/i, "")
           .replace(/[^a-z0-9-_]+/g, "-")
           .replace(/^-|-$/g, "") || "images-to-pdf";
-      a.href = url;
-      a.download = `${cleanName}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      const res = triggerBlobDownload(blob, `${cleanName}.pdf`, readyFile?.url);
+      setReadyFile({ blob, ...res });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not create PDF. Please check your image files.");
+      setError(friendlyFileError(e, "image"));
     } finally {
       setBusy(false);
     }
@@ -370,6 +367,8 @@ export function ImageToPdfWidget() {
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
             {busy ? "Creating PDF..." : `Download PDF (${items.length} ${items.length === 1 ? "page" : "pages"})`}
           </button>
+
+          <DownloadReadyBanner file={readyFile} />
         </div>
       )}
     </div>
