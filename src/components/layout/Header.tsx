@@ -32,7 +32,7 @@ export function Header() {
         <div className="flex items-center gap-6 min-w-0 flex-1">
           <BrandLogo />
 
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1" aria-label="Main navigation">
+          <nav data-nosnippet className="hidden md:flex items-center gap-0.5 lg:gap-1" aria-label="Main navigation">
             <Link
               href="/#all-tools"
               className="px-2.5 lg:px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--surface-muted)] transition"

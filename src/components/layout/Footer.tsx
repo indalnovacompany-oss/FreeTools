@@ -12,7 +12,7 @@ export function Footer() {
   const { t } = useApp();
 
   return (
-    <footer className="border-t border-[var(--line)] bg-[var(--surface)] mt-14 no-print">
+    <footer data-nosnippet className="border-t border-[var(--line)] bg-[var(--surface)] mt-14 no-print">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-12 gap-8">
         <div className="md:col-span-4 space-y-3">
           <BrandLogo />
@@ -54,12 +54,15 @@ export function Footer() {
       </div>
 
       <div className="border-t border-[var(--line)] px-4 sm:px-6 py-4 space-y-3 text-center">
-        <nav aria-label="Languages" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-[var(--ink-3)]">
+        <nav aria-label="Languages" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-xs text-[var(--ink-3)]">
           <Link href="/" className="hover:text-[var(--primary)] transition">English</Link>
           {SEO_LANGUAGES.map((item) => (
-            <Link key={item.lang} href={`/${item.lang}`} className="hover:text-[var(--primary)] transition">
-              {item.nativeLabel}
-            </Link>
+            <span key={item.lang} className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="opacity-40">·</span>
+              <Link href={`/${item.lang}`} className="hover:text-[var(--primary)] transition">
+                {item.nativeLabel}
+              </Link>
+            </span>
           ))}
         </nav>
         <div className="text-xs text-[var(--ink-3)]">
